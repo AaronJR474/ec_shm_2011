@@ -1,0 +1,22 @@
+name,group,lon,lat
+Dominica (UHS site),map,-61.32,15.42
+Dominica N,map,-61.325,15.525
+Dominica S,map,-61.325,15.225
+Barbados (UHS site),map,-59.57,13.12
+Barbados W,map,-59.625,13.225
+Barbados E,map,-59.475,13.075
+Port of Spain (UHS site),map,-61.5,10.65
+Trinidad NW,map,-61.45,10.75
+Trinidad NE,map,-61.075,10.75
+Trinidad centre,map,-61.325,10.5
+Trinidad S,map,-61.45,10.125
+Trinidad SE,map,-61.075,10.25
+Anguilla,regional,-63.0,18.25
+Barbuda,regional,-61.75,17.625
+Antigua,regional,-61.875,17.125
+St Kitts-Nevis,regional,-62.75,17.375
+Guadeloupe,regional,-61.625,16.25
+Martinique,regional,-61.0,14.625
+St Lucia,regional,-61.0,13.875
+Grenada,regional,-61.625,12.125
+Tobago,regional,-60.625,11.25

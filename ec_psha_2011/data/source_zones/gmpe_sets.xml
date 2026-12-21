@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ground_motion_sets>
+  <!-- Kanno class overrides for individual zones are applied in models.py. -->
+  <set id="V">
+    <branch name="AbrahamsonSilva2008" weight="0.2"/>
+    <branch name="ChiouYoungs2008" weight="0.2"/>
+    <branch name="Kanno2006Shallow" weight="0.15"/>
+    <branch name="SadighEtAl1997" weight="0.25"/>
+    <branch name="ZhaoEtAl2006Asc" weight="0.2"/>
+  </set>
+  <set id="I">
+    <branch name="AtkinsonBoore2003SInter" weight="0.1"/>
+    <branch name="Kanno2006Shallow" weight="0.2"/>
+    <branch name="LinLee2008SInter" weight="0.2"/>
+    <branch name="YoungsEtAl1997SInter" weight="0.2"/>
+    <branch name="ZhaoEtAl2006SInter" weight="0.3"/>
+  </set>
+  <set id="S">
+    <branch name="AtkinsonBoore2003SSlab" weight="0.1"/>
+    <branch name="Kanno2006Deep" weight="0.2"/>
+    <branch name="LinLee2008SSlab" weight="0.2"/>
+    <branch name="YoungsEtAl1997SSlab" weight="0.2"/>
+    <branch name="ZhaoEtAl2006SSlab" weight="0.3"/>
+  </set>
+  <set id="CN">
+    <branch name="AbrahamsonSilva2008" weight="0.2"/>
+    <branch name="BooreAtkinson2008" weight="0.2"/>
+    <branch name="CampbellBozorgnia2008" weight="0.2"/>
+    <branch name="Kanno2006Shallow" weight="0.2"/>
+    <branch name="ZhaoEtAl2006Asc" weight="0.2"/>
+  </set>
+  <set id="CS">
+    <branch name="AbrahamsonSilva2008" weight="0.2"/>
+    <branch name="BooreAtkinson2008" weight="0.2"/>
+    <branch name="CampbellBozorgnia2008" weight="0.2"/>
+    <branch name="Kanno2006Shallow" weight="0.2"/>
+    <branch name="ZhaoEtAl2006Asc" weight="0.2"/>
+  </set>
+</ground_motion_sets>

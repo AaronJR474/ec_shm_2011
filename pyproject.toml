@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ec_psha_2011"
+version = "0.5.0rc1"
+description = "Eastern Caribbean seismic hazard, uniform hazard spectra and deaggregation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy>=2.2.6,<2.3", "scipy", "pandas>=2.2.3", "numba>=0.61.2","h5py>=3.11", "shapely>=2.1", "openquake.engine==3.26.2", "threadpoolctl>=3"]
+
+[project.optional-dependencies]
+examples = ["matplotlib>=3.8", "ipykernel>=6", "jupyterlab>=4"]
+
+test = ["pytest", "matplotlib", "pyshp>=2.3", "pyproj"]
+
+[project.scripts]
+ec-psha = "ec_psha_2011.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["ec_psha_2011"]
+
+[tool.setuptools.package-data]
+ec_psha_2011 = ["models/*.xml", "data/source_zones/*", "data/catalogue/*", "data/basemap/*", "data/*.csv"]
+
+[tool.ruff]
+line-length = 104

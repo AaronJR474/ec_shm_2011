@@ -1,0 +1,151 @@
+zone,name,depth_km,rake_deg,Mmax,equation,mode,weight
+1,Volcanic island arc,19.1,-90.0,6.6,AbrahamsonSilva2008,ASestimate,0.1
+1,Volcanic island arc,19.1,-90.0,6.6,ChiouYoungs2008,cy40,0.1
+1,Volcanic island arc,19.1,-90.0,6.6,Kanno2006ShallowBedrock,base,0.075
+1,Volcanic island arc,19.1,-90.0,6.6,SadighEtAl1997,base,0.125
+1,Volcanic island arc,19.1,-90.0,6.6,ZhaoEtAl2006Asc,eq15,0.1
+1,Volcanic island arc,19.1,-90.0,6.9,AbrahamsonSilva2008,ASestimate,0.1
+1,Volcanic island arc,19.1,-90.0,6.9,ChiouYoungs2008,cy40,0.1
+1,Volcanic island arc,19.1,-90.0,6.9,Kanno2006ShallowBedrock,base,0.075
+1,Volcanic island arc,19.1,-90.0,6.9,SadighEtAl1997,base,0.125
+1,Volcanic island arc,19.1,-90.0,6.9,ZhaoEtAl2006Asc,eq15,0.1
+2,"Subduction interface, north",29.6,90.0,7.3,AtkinsonBoore2003SInter,base,0.05
+2,"Subduction interface, north",29.6,90.0,7.3,Kanno2006ShallowBedrock,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.3,LinLee2008SInter,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.3,YoungsEtAl1997SInter,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.3,ZhaoEtAl2006SInter,eq15,0.15
+2,"Subduction interface, north",29.6,90.0,7.8,AtkinsonBoore2003SInter,base,0.05
+2,"Subduction interface, north",29.6,90.0,7.8,Kanno2006ShallowBedrock,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.8,LinLee2008SInter,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.8,YoungsEtAl1997SInter,base,0.1
+2,"Subduction interface, north",29.6,90.0,7.8,ZhaoEtAl2006SInter,eq15,0.15
+3,"Subduction interface, south",29.4,90.0,7.0,AtkinsonBoore2003SInter,base,0.05
+3,"Subduction interface, south",29.4,90.0,7.0,Kanno2006ShallowBedrock,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.0,LinLee2008SInter,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.0,YoungsEtAl1997SInter,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.0,ZhaoEtAl2006SInter,eq15,0.15
+3,"Subduction interface, south",29.4,90.0,7.5,AtkinsonBoore2003SInter,base,0.05
+3,"Subduction interface, south",29.4,90.0,7.5,Kanno2006ShallowBedrock,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.5,LinLee2008SInter,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.5,YoungsEtAl1997SInter,base,0.1
+3,"Subduction interface, south",29.4,90.0,7.5,ZhaoEtAl2006SInter,eq15,0.15
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.0,AtkinsonBoore2003SSlab,base,0.05
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.0,Kanno2006DeepBedrock,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.0,LinLee2008SSlab,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.0,YoungsEtAl1997SSlab,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.0,ZhaoEtAl2006SSlab,eq15,0.15
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.5,AtkinsonBoore2003SSlab,base,0.05
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.5,Kanno2006DeepBedrock,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.5,LinLee2008SSlab,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.5,YoungsEtAl1997SSlab,base,0.1
+4,"Intraslab, north (Lesser Antilles)",86.0,-90.0,8.5,ZhaoEtAl2006SSlab,eq15,0.15
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,7.8,AtkinsonBoore2003SSlab,base,0.05
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,7.8,Kanno2006DeepBedrock,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,7.8,LinLee2008SSlab,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,7.8,YoungsEtAl1997SSlab,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,7.8,ZhaoEtAl2006SSlab,eq15,0.15
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,8.3,AtkinsonBoore2003SSlab,base,0.05
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,8.3,Kanno2006DeepBedrock,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,8.3,LinLee2008SSlab,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,8.3,YoungsEtAl1997SSlab,base,0.1
+5,"Intraslab, south (Lesser Antilles)",97.9,-90.0,8.3,ZhaoEtAl2006SSlab,eq15,0.15
+6,Puerto Rico trench interface,32.3,90.0,7.5,AtkinsonBoore2003SInter,base,0.05
+6,Puerto Rico trench interface,32.3,90.0,7.5,Kanno2006ShallowBedrock,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,7.5,LinLee2008SInter,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,7.5,YoungsEtAl1997SInter,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,7.5,ZhaoEtAl2006SInter,eq15,0.15
+6,Puerto Rico trench interface,32.3,90.0,8.0,AtkinsonBoore2003SInter,base,0.05
+6,Puerto Rico trench interface,32.3,90.0,8.0,Kanno2006ShallowBedrock,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,8.0,LinLee2008SInter,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,8.0,YoungsEtAl1997SInter,base,0.1
+6,Puerto Rico trench interface,32.3,90.0,8.0,ZhaoEtAl2006SInter,eq15,0.15
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,7.5,AbrahamsonSilva2008,ASestimate,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,7.5,BooreAtkinson2008,U,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,7.5,CampbellBozorgnia2008,z2,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,7.5,Kanno2006ShallowBedrock,base,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,7.5,ZhaoEtAl2006Asc,eq15,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,8.0,AbrahamsonSilva2008,ASestimate,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,8.0,BooreAtkinson2008,U,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,8.0,CampbellBozorgnia2008,z2,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,8.0,Kanno2006ShallowBedrock,base,0.1
+7,Puerto Rico - Virgin Islands shallow crust,28.4,-90.0,8.0,ZhaoEtAl2006Asc,eq15,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.4,AtkinsonBoore2003SSlab,base,0.05
+8,Puerto Rico intraslab,74.5,-90.0,7.4,Kanno2006DeepBedrock,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.4,LinLee2008SSlab,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.4,YoungsEtAl1997SSlab,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.4,ZhaoEtAl2006SSlab,eq15,0.15
+8,Puerto Rico intraslab,74.5,-90.0,7.9,AtkinsonBoore2003SSlab,base,0.05
+8,Puerto Rico intraslab,74.5,-90.0,7.9,Kanno2006DeepBedrock,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.9,LinLee2008SSlab,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.9,YoungsEtAl1997SSlab,base,0.1
+8,Puerto Rico intraslab,74.5,-90.0,7.9,ZhaoEtAl2006SSlab,eq15,0.15
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.4,AbrahamsonSilva2008,ASestimate,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.4,BooreAtkinson2008,U,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.4,CampbellBozorgnia2008,z2,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.4,Kanno2006ShallowBedrock,base,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.4,ZhaoEtAl2006Asc,eq15,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.9,AbrahamsonSilva2008,ASestimate,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.9,BooreAtkinson2008,U,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.9,CampbellBozorgnia2008,z2,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.9,Kanno2006ShallowBedrock,base,0.1
+9,Transition: Lesser Antilles / Puerto Rico trench,24.4,-90.0,6.9,ZhaoEtAl2006Asc,eq15,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,6.7,AbrahamsonSilva2008,ASestimate,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,6.7,BooreAtkinson2008,U,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,6.7,CampbellBozorgnia2008,z2,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,6.7,Kanno2006DeepBedrock,base,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,6.7,ZhaoEtAl2006Asc,eq15,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,7.2,AbrahamsonSilva2008,ASestimate,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,7.2,BooreAtkinson2008,U,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,7.2,CampbellBozorgnia2008,z2,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,7.2,Kanno2006DeepBedrock,base,0.1
+10,Transition: Tobago - east of Trinidad (SZ10A+10B),43.9,-90.0,7.2,ZhaoEtAl2006Asc,eq15,0.1
+11,Paria detached slab,99.5,-90.0,7.8,AtkinsonBoore2003SSlab,base,0.05
+11,Paria detached slab,99.5,-90.0,7.8,Kanno2006DeepBedrock,base,0.1
+11,Paria detached slab,99.5,-90.0,7.8,LinLee2008SSlab,base,0.1
+11,Paria detached slab,99.5,-90.0,7.8,YoungsEtAl1997SSlab,base,0.1
+11,Paria detached slab,99.5,-90.0,7.8,ZhaoEtAl2006SSlab,eq15,0.15
+11,Paria detached slab,99.5,-90.0,8.3,AtkinsonBoore2003SSlab,base,0.05
+11,Paria detached slab,99.5,-90.0,8.3,Kanno2006DeepBedrock,base,0.1
+11,Paria detached slab,99.5,-90.0,8.3,LinLee2008SSlab,base,0.1
+11,Paria detached slab,99.5,-90.0,8.3,YoungsEtAl1997SSlab,base,0.1
+11,Paria detached slab,99.5,-90.0,8.3,ZhaoEtAl2006SSlab,eq15,0.15
+12,Trinidad faults,32.5,-90.0,6.4,AbrahamsonSilva2008,ASestimate,0.1
+12,Trinidad faults,32.5,-90.0,6.4,BooreAtkinson2008,U,0.1
+12,Trinidad faults,32.5,-90.0,6.4,CampbellBozorgnia2008,z2,0.1
+12,Trinidad faults,32.5,-90.0,6.4,Kanno2006ShallowBedrock,base,0.1
+12,Trinidad faults,32.5,-90.0,6.4,ZhaoEtAl2006Asc,eq15,0.1
+12,Trinidad faults,32.5,-90.0,6.9,AbrahamsonSilva2008,ASestimate,0.1
+12,Trinidad faults,32.5,-90.0,6.9,BooreAtkinson2008,U,0.1
+12,Trinidad faults,32.5,-90.0,6.9,CampbellBozorgnia2008,z2,0.1
+12,Trinidad faults,32.5,-90.0,6.9,Kanno2006ShallowBedrock,base,0.1
+12,Trinidad faults,32.5,-90.0,6.9,ZhaoEtAl2006Asc,eq15,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,6.7,AbrahamsonSilva2008,ASestimate,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,6.7,BooreAtkinson2008,U,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,6.7,CampbellBozorgnia2008,z2,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,6.7,Kanno2006ShallowBedrock,base,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,6.7,ZhaoEtAl2006Asc,eq15,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,7.2,AbrahamsonSilva2008,ASestimate,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,7.2,BooreAtkinson2008,U,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,7.2,CampbellBozorgnia2008,z2,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,7.2,Kanno2006ShallowBedrock,base,0.1
+13,"El Pilar fault, east (Araya - Paria)",23.3,0.0,7.2,ZhaoEtAl2006Asc,eq15,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.0,AbrahamsonSilva2008,ASestimate,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.0,BooreAtkinson2008,U,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.0,CampbellBozorgnia2008,z2,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.0,Kanno2006ShallowBedrock,base,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.0,ZhaoEtAl2006Asc,eq15,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.5,AbrahamsonSilva2008,ASestimate,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.5,BooreAtkinson2008,U,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.5,CampbellBozorgnia2008,z2,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.5,Kanno2006ShallowBedrock,base,0.1
+14,"El Pilar fault, west (Caracas - Araya)",14.7,0.0,8.5,ZhaoEtAl2006Asc,eq15,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,6.6,AbrahamsonSilva2008,ASestimate,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,6.6,BooreAtkinson2008,U,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,6.6,CampbellBozorgnia2008,z2,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,6.6,Kanno2006DeepBedrock,base,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,6.6,ZhaoEtAl2006Asc,eq15,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,7.1,AbrahamsonSilva2008,ASestimate,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,7.1,BooreAtkinson2008,U,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,7.1,CampbellBozorgnia2008,z2,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,7.1,Kanno2006DeepBedrock,base,0.1
+15,South of Trinidad (Orinoco passive margin),57.3,0.0,7.1,ZhaoEtAl2006Asc,eq15,0.1

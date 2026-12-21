@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model name="B_E">
+  <description>Hybrid UHS with two Woo branches including background seismicity. Printed Kanno coefficients and distributed SZ1 depths with finite line ruptures. Regional inverse-distance depth fallback. Screen pre-completeness event rates.</description>
+  <!-- Zone numbers refer to data/source_zones/zone_parameters.csv. -->
+  <area sz1="empirical_line" zones="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"/>
+  <kanno coefficients="printed"/>
+  <weights area="0.65" woo_kanno="0.15" woo_zhao="0.2"/>
+  <woo fallback="regional" background="true" screen_events="true"/>
+</model>

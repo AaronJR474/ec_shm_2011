@@ -1,0 +1,16 @@
+zone,name,tectonic_type,gmpe_set,rake_deg,hypocentre_depth_km,top_km,bottom_km,a_value,b_value,mmax_1,mmax_2
+1,Volcanic island arc,Upper crust (volcanic arc),V,-90,19.1,0,35,4.794,1.012,6.6,6.9
+2,"Subduction interface, north",Interface,I,90,29.6,0,50,4.614,0.893,7.3,7.8
+3,"Subduction interface, south",Interface,I,90,29.4,0,50,3.216,0.725,7.0,7.5
+4,"Intraslab, north (Lesser Antilles)",Intraplate (slab),S,-90,86.0,50,200,4.164,0.821,8.0,8.5
+5,"Intraslab, south (Lesser Antilles)",Intraplate (slab),S,-90,97.9,50,200,2.941,0.68,7.8,8.3
+6,Puerto Rico trench interface,Interface,I,90,32.3,0,50,4.724,0.941,7.5,8.0
+7,Puerto Rico - Virgin Islands shallow crust,Crustal,CN,-90,28.4,0,50,3.043,0.705,7.5,8.0
+8,Puerto Rico intraslab,Intraplate (slab),S,-90,74.5,50,200,3.64,0.81,7.4,7.9
+9,Transition between Lesser Antilles and Puerto Rico trench,Transition,CN,-90,24.4,0,200,2.961,0.727,6.4,6.9
+10,Transition off Tobago - east of Trinidad (SZ10A+10B),Transition/intraplate,CN,-90,43.9,0,200,2.127,0.531,6.7,7.2
+11,Paria detached slab,Intraplate (slab),S,-90,99.5,50,300,3.643,0.783,7.8,8.3
+12,Trinidad faults,Crustal,CN,-90,32.5,0,50,2.58,0.664,6.4,6.9
+13,"El Pilar fault, east (Araya - Paria)",Crustal,CS,0,23.3,0,50,3.392,0.747,6.7,7.2
+14,"El Pilar fault, west (Caracas - Araya)",Crustal,CS,0,14.7,0,50,2.567,0.635,8.0,8.5
+15,South of Trinidad (Orinoco passive margin),Crustal (deep),CS,0,57.3,0,200,2.825,0.699,6.6,7.1
