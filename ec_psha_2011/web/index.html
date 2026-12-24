@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Eastern Caribbean Seismic Hazard Model</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c171c);--ink:light-dark(#14181a,#eef4f6);--soft:light-dark(#566066,#a3b3ba);--line:light-dark(#dfe5e8,#26363e);--sea:light-dark(#0d5c75,#0a3f52);--land:light-dark(#f1dfb7,#c9b483);--a:light-dark(#1757ac,#6aa5f2);--b:light-dark(#c2571a,#ee8a4c);--hot:#ffd23f;--red:#f0142d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1}
+h2{font-size:clamp(22px,3vw,30px)}.soft{color:var(--soft)}.wrap{padding-inline:clamp(16px,2.4vw,56px)}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:6px 10px;width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+</head>
+<body>
+<style>
+header{background:var(--sea);color:#fff;padding-block:22px 18px}header h1{font-size:clamp(28px,4.2vw,42px)}header p{margin-top:6px;max-width:80ch}
+form{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:16px}form label{font-size:14px;display:grid;gap:3px}form :is(input,select){color:var(--ink);border-color:transparent;padding:6px 8px;text-overflow:ellipsis}@media(max-width:1420px){form{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:620px){form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div class="wrap">
+<h1>Eastern Caribbean Seismic Hazard Model</h1>
+<p>Reconstruction of the 2011 model. Enter a location or tap the map to see the results at the nearest grid site.</p>
+<form id="f">
+<label>Latitude<input id="lat" type="number" step="any" value="10.650" required></label>
+<label>Longitude<input id="lon" type="number" step="any" value="-61.517" required></label>
+<label>Zoom to<select id="place"><option value="">Whole region</option></select></label>
+<label>Return period<select id="rp"></select></label>
+<label>Hazard map<select id="mt"></select></label>
+<label>Map model<select id="mm"></select></label>
+<label>Hybrid levels<select id="lv"><option value="0">Mean rate (UHS)</option><option value="1">Weighted (2011)</option></select></label>
+<label id="tl">Deaggregation<select id="target"></select></label>
+</form>
+</div></header>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mapbox{position:relative;isolation:isolate;min-height:640px}#map{position:absolute;inset:0;background:var(--sea);font:inherit}
+.leaflet-container a{color:#0b5c8a}.leaflet-control-layers{color:#14181a;font-size:14px;line-height:1.6}.leaflet-control-layers label{cursor:pointer}.leaflet-control-layers input{width:auto;min-height:0;accent-color:#0d5c75}.leaflet-tooltip{font:14px/1.3 inherit}
+.card,.leaflet-control-layers{color-scheme:light}.card{position:absolute;right:10px;bottom:30px;z-index:1000;width:min(290px,calc(100% - 20px));background:rgba(255,255,255,.94);color:#14181a;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.35}
+.card b{display:block;font-weight:600}.card i{display:block;height:12px;margin-top:7px}.tk{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.card label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:4px}.card input{padding:0;border:0;background:none;min-height:30px;accent-color:#0d5c75}.card p{display:flex;align-items:center;gap:8px}#zl{margin-top:8px;border-top:1px solid #d5dbde;padding-top:6px}#zl b{margin-bottom:2px}#zl span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}#zl i{width:16px;height:10px;margin:0;border:2px solid}.leaflet-tooltip.zone{background:none;border:0;box-shadow:none;padding:0;font-weight:600;font-size:13px;color:#14181a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.leaflet-tooltip.zone::before{display:none}.card p span{width:20px;height:12px;border:3px solid var(--red);flex:none}
+.uhs{padding:20px clamp(16px,2.4vw,56px) 18px}.uhs svg{width:100%;display:block;overflow:visible}#chart{height:clamp(300px,34vh,460px)}#strip{height:128px;margin-top:14px}.uhs text{fill:var(--soft);font-size:13px}
+#keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}#keys label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#keys input{width:18px;height:18px;min-height:0}#keys svg{width:28px;height:10px}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;padding-block:9px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:right;padding:3px 8px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft);line-height:1.2;vertical-align:bottom}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:nowrap}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:0}#map{position:relative;inset:auto;height:min(68vh,520px)}.card{position:static;width:auto;border-radius:0;padding-inline:16px}}
+</style>
+<section class="top">
+<div class="mapbox"><div id="map" role="region" aria-label="Hazard map. Click a square to choose that site."></div>
+<div class="card"><b id="lt"></b><i id="lb"></i><div class="tk" id="tk"></div><label>Transparency<input id="op" type="range" min="0" max="100" step="5" value="25"></label><p id="dk"><span></span>Deaggregation available</p><div id="zl" hidden><b>Source zones</b></div><div id="nb" hidden>The basemap images did not load here.</div></div></div>
+<div class="uhs"><h2 id="where">Loading the grid</h2><p id="note" class="soft" aria-live="polite"></p><div id="keys"></div>
+<svg id="chart" role="img" aria-label="Response spectra"></svg>
+<svg id="strip" role="img" aria-label="True return period of the weighted spectral accelerations"></svg>
+<div class="scroll" style="margin-top:12px"><table id="read"></table></div>
+<details><summary>Table of values</summary><div class="scroll"><table id="tab"></table></div></details></div>
+</section>
+<style>
+.de{padding-block:26px 8px;border-top:1px solid var(--line)}#panels{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 clamp(24px,2.6vw,56px)}
+.p{container-type:inline-size;padding-block:18px;border-top:1px solid var(--line);margin-top:16px}.p h3{font-size:19px;font-weight:600}.p h3+p{line-height:1.35}.m{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:10px}.m div b{display:block;font-size:14px;font-weight:600}.m dl{display:flex;gap:14px;margin:0}.m dt{font-size:13px;color:var(--soft)}.m dd{margin:0;white-space:nowrap}
+.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;margin-top:10px;align-items:center}.r{display:grid;grid-template-columns:minmax(84px,30%) minmax(0,1fr);gap:2px 8px;font-size:14px;line-height:1.2;margin-bottom:9px;align-items:center}.r small{display:block;font-size:13px;color:var(--soft)}.bar{display:flex;align-items:center;gap:6px}.bar span{height:clamp(15px,2.2cqi,22px);display:flex;gap:1.5px}.bar span i{display:block;height:100%;flex:none}
+canvas{width:100%;height:clamp(270px,40cqi,480px);display:block;cursor:grab;touch-action:pan-y}.ramp{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:10px}.ramp i{width:180px;height:12px;display:block}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 9px;border-radius:4px;display:none;z-index:5}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-block:18px 40px;font-size:15px}
+@container(max-width:430px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="de wrap"><h2 id="dh">Deaggregation</h2><p id="ds" class="soft"></p><div class="ramp" id="ramp" hidden><span>Epsilon −4</span><i></i><span>4</span><span class="soft">Drag a plot to turn all of them</span></div><div id="panels"></div></section>
+<footer><div class="wrap soft"><p id="foot"></p></div></footer>
+<div id="tip"></div>
+<script src="lib/leaflet.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const imt=t=>t?`SA(${t} s)`:'PGA',col=m=>m[0]=='A'?'var(--a)':'var(--b)',dash=m=>m.endsWith('_E')?'':'5 4';
+let M,S,on,C,ZN,site=-1,U={},D=null,az=-52,busy=0,lm,cells,mark,cell,V,PX,PY,LUT;
+/* Read part of a file. A host that ignores ranges sends all of it, which is then kept. */
+const whole={};
+async function part(url,a,b){
+  if(whole[url])return whole[url].slice(a,b);
+  const r=await fetch(url,{headers:{Range:`bytes=${a}-${b-1}`}});if(!r.ok)throw Error(`${url}: ${r.status}`);
+  const d=await r.arrayBuffer();if(r.status==206)return d;whole[url]=d;return d.slice(a,b);
+}
+const inflate=async b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+const placeOf=i=>M.places.find(p=>i>=p.start&&i<p.start+p.count);
+function nearest(lat,lon){let best=1e9,k=0;const c=Math.cos(lat*Math.PI/180);for(let i=0;i<M.sites;i++){const x=(S[2*i]/1e5-lon)*c,y=S[2*i+1]/1e5-lat,d=x*x+y*y;if(d<best){best=d;k=i}}return[k,Math.sqrt(best)*111.2]}
+async function uhs(i){
+  const n=M.periods.length*M.returns.length,b=n*4,get=async(f,k)=>new Float32Array(await part(`uhs/${f}.bin`,i*b*k,(i+1)*b*k)),u={};
+  await Promise.all(M.models.map(async m=>{const hy=M.hybrid.includes(m),[a,w]=await Promise.all([get(m,1),hy?get(m+'_weighted',2):null]);u[m]={rate:a,sa:hy?w.slice(0,n):a,years:hy?w.slice(n):null}}));return u;
+}
+const heads={};
+async function deagg(i,t){
+  const p=placeOf(i);if(!t||!p.targets.includes(t.name))return null;const url=`deagg/${p.deagg}/${t.name}.bin`,nb=Math.ceil(p.count/M.block);
+  heads[url]??=new Uint32Array(await part(url,0,4*(nb+1)));const j=i-p.start,b=Math.floor(j/M.block),h=heads[url];
+  const raw=await inflate(await part(url,h[b],h[b+1])),n=Math.min(M.block,p.count-b*M.block),k=j-b*M.block,nm=M.models.length,B=M.bins,cells=B.m*B.r*B.e;
+  const st=new Float32Array(raw,0,n*nm*M.stats.length),sh=new Uint16Array(raw,st.byteLength,n*nm*M.sources.length),q=new Uint8Array(raw,st.byteLength+sh.byteLength),codes=[];
+  return M.models.map((m,a)=>{
+    const o=k*nm+a,s={};M.stats.forEach((x,c)=>s[x]=st[o*M.stats.length+c]);const cube=new Float32Array(cells),code=codes[a]=new Uint8Array(cells),base=codes[M.bases[a]];
+    for(let c=0;c<cells;c++){let v=base?base[c]:0;for(let j=0,z=(a*cells+c)*n;j<=k;j++)v=v+q[z+j]&255;code[c]=v;cube[c]=v?Math.exp(M.q.lo+(v-1)*M.q.step)*100:0}
+    return{model:m,s,shares:Array.from(sh.slice(o*M.sources.length,(o+1)*M.sources.length),x=>x/65535),cube}});
+}
+/* map: each site is a square of the grid spacing, drawn on canvas tiles so that it scales with the zoom */
+const merc=l=>.5-Math.log(Math.tan(Math.PI/4+l*Math.PI/360))/(2*Math.PI),EQ=40075016.686;
+const Cells=L.GridLayer.extend({createTile(c){
+  const t=document.createElement('canvas'),z=this.getTileSize().x,q=devicePixelRatio||1,g=t.getContext('2d'),W=z*2**c.z;t.width=t.height=z*q;if(!V)return t;g.scale(q,q);
+  const x0=c.x*z,y0=c.y*z;let last=-1;
+  for(let i=0;i<M.sites;i++){const x=PX[i]*W-x0,y=PY[i]*W-y0;if(x<-z||y<-z||x>2*z||y>2*z)continue;const s=Math.max(CELL[i]*W,1.2),a=s/2;if(x+a<0||y+a<0||x-a>z||y-a>z)continue;const k=V[i];if(k!=last)g.fillStyle=LUT[last=k];const l=Math.floor((x-a)*q)/q,u=Math.floor((y-a)*q)/q;g.fillRect(l,u,Math.ceil((x+a)*q)/q-l,Math.ceil((y+a)*q)/q-u)}
+  return t}});
+let CELL;
+const ZT=[['Volcanic arc','#6a3d9a',/arc/],['Interface','#0072b2',/^Interface/],['Intraslab','#009e73',/slab/],['Transition','#cc79a7',/^Transition/],['Crustal','#e69f00',/^Crustal/]];
+function mapSetup(){
+  const n=M.sites;PX=new Float64Array(n);PY=new Float64Array(n);CELL=new Float64Array(n);for(let i=0;i<n;i++){const la=S[2*i+1]/1e5;PX[i]=(S[2*i]/1e5+180)/360;PY[i]=merc(la);CELL[i]=M.spacing_m/(EQ*Math.cos(la*Math.PI/180))}
+  LUT=Array.from({length:256},(_,i)=>{const t=i/255*(M.ramp.length-1),k=Math.min(Math.floor(t),M.ramp.length-2),f=t-k;return`rgb(${M.ramp[k].map((v,c)=>Math.round(v+f*(M.ramp[k+1][c]-v)))})`});$('lb').style.background=`linear-gradient(90deg,${LUT.filter((_,i)=>i%17==0).join()})`;
+  lm=L.map('map',{zoomSnap:.5,minZoom:5,maxZoom:17,maxBounds:[[3,-76],[26,-49]],maxBoundsViscosity:.8});lm.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');L.control.scale({imperial:false,position:'bottomleft'}).addTo(lm);
+  for(const[p,z]of[['land',150],['cells',350],['zone',410],['edge',420],['pick',640]])lm.createPane(p).style.zIndex=z;
+  const ring=o=>o.p.map(r=>r.map(q=>[q[1],q[0]]));for(const o of C)L.polygon(ring(o),{pane:'land',renderer:landR??=L.svg({pane:'land'}),stroke:false,fillColor:'#e9d9b4',fillOpacity:1,interactive:false}).addTo(lm);
+  const tiles={'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}),'Esri World Imagery':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery &copy; Esri'})};
+  for(const t of Object.values(tiles)){t.on('tileerror',()=>$('nb').hidden=false);t.on('tileload',()=>$('nb').hidden=true)}
+  tiles.OpenStreetMap.addTo(lm);
+  const kind=z=>ZT.find(t=>t[2].test(z.type)),zr=L.svg({pane:'zone',padding:.5}),zl=L.layerGroup(ZN.map(z=>L.polygon(ring(z),{pane:'zone',renderer:zr,color:kind(z)[1],weight:2,fillOpacity:.07,interactive:false}).bindTooltip(z.id,{permanent:true,direction:'center',className:'zone',pane:'zone'})));
+  $('zl').insertAdjacentHTML('beforeend',ZT.map(t=>`<span><i style="border-color:${t[1]};background:${t[1]}22"></i>${t[0]}</span>`).join(''));zl.on('add remove',e=>$('zl').hidden=e.type=='remove');
+  L.control.layers(tiles,{'Source zones':zl},{collapsed:false,position:'topright'}).addTo(lm);
+  cells=new Cells({pane:'cells',opacity:1-$('op').value/100,updateWhenZooming:false}).addTo(lm);
+  const r=L.svg({pane:'edge',padding:.5}),E=C.filter(o=>o.d).flatMap(o=>['#fff','#f0142d'].map((c,k)=>L.polygon(ring(o),{pane:'edge',renderer:r,fill:false,color:c,opacity:k?1:.85,interactive:false,k})));E.sort((a,b)=>a.options.k-b.options.k).forEach(e=>e.addTo(lm));
+  const scale=()=>{const z=lm.getZoom(),w=z<8?1.6:z<10?2.6:3.6,px=site<0?0:CELL[site]*256*2**z;E.forEach(e=>e.setStyle({weight:e.options.k?w:w+(z<8?1:2.4)}));mark?.setRadius(px>40?5:8);cell?.setStyle({opacity:px>14?1:0})};
+  lm.on('zoomend',scale);lm.scaleAll=scale;fit();scale();for(const v of['pointerdown','wheel','keydown'])$('map').addEventListener(v,()=>fresh=false,{passive:true});
+  lm.on('click',e=>{$('lat').value=e.latlng.lat.toFixed(3);$('lon').value=e.latlng.lng.toFixed(3);go()});
+  const tt=L.tooltip({offset:[12,0],direction:'right'});lm.on('mousemove',e=>{if(!V)return;const[i,km]=nearest(e.latlng.lat,e.latlng.lng);if(km*1000>M.spacing_m*.71){lm.closeTooltip(tt);return}tt.setLatLng(e.latlng).setContent(`${(RAW[i]*M.map.scale).toFixed(3)} g`);if(!lm.hasLayer(tt))tt.addTo(lm)});lm.on('mouseout',()=>lm.closeTooltip(tt));
+}
+let landR,RAW;
+function fit(){const p=M.places.find(p=>p.name==$('place').value),[a,b,c,d]=p?p.box:[-62.95,10.05,-59.45,18.6];lm.fitBounds([[b,a],[d,c]],p?{paddingTopLeft:[24,24],paddingBottomRight:[24,innerWidth>820?150:24]}:{padding:[4,4]})}
+let colouring=0,fresh=true;
+async function colour(){
+  const m=$('mm').value,r=+$('rp').value,t=+$('mt').value,lv=M.hybrid.includes(m)?+$('lv').value:0,n=M.sites,a=((lv*M.returns.length+r)*M.periods.length+t)*n*2,me=++colouring;
+  const q=new Uint16Array(await part(`map/${m}.bin`,a,a+2*n));if(me!=colouring)return;const[lo,hi]=M.map.range[r][t];RAW=q;V=new Uint8Array(n);for(let i=0;i<n;i++)V[i]=Math.max(0,Math.min(255,Math.round((q[i]*M.map.scale-lo)/(hi-lo)*255)));
+  $('lt').textContent=`${imt(M.periods[t])}, ${num(M.returns[r])} years, model ${m}${lv?', weighted SA':''} (g)`;$('tk').innerHTML=[0,1,2,3,4].map(k=>`<span>${(lo+k*(hi-lo)/4).toFixed(hi<.4?3:2)}</span>`).join('');cells.redraw();
+}
+function pick(move){
+  const p=[S[2*site+1]/1e5,S[2*site]/1e5],a=CELL[site]/2,la=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI,x=PX[site],y=PY[site],b=[[la(y-a),(x-a)*360-180],[la(y+a),(x+a)*360-180]];
+  if(!mark){cell=L.rectangle(b,{pane:'pick',color:'#fff',weight:3,fill:false,interactive:false}).addTo(lm);mark=L.circleMarker(p,{pane:'pick',radius:8,color:'#fff',weight:2.5,fillColor:'#f0142d',fillOpacity:1,interactive:false}).addTo(lm)}else{mark.setLatLng(p);cell.setBounds(b)}
+  lm.scaleAll();if(move&&!lm.getBounds().contains(p))lm.panTo(p);
+}
+/* spectra */
+const HP=[0,.5,1,1.5,2,2.5,3],num=(x,n=0)=>x.toLocaleString('en',{minimumFractionDigits:n,maximumFractionDigits:n});
+function chart(hover){
+  const e=$('chart'),w=e.clientWidth,h=e.clientHeight,P=M.periods,n=P.length,r=+$('rp').value,R=M.returns[r],lv=+$('lv').value,ms=M.models.filter(m=>on[m]);if(!U.A||!ms.length){e.innerHTML='';return}
+  const val=(m,i)=>(lv?U[m].sa:U[m].rate)[r*n+i],top=Math.max(...ms.flatMap(m=>P.map((_,i)=>val(m,i))))*1.06,step=[.05,.1,.2,.25,.5,1].find(s=>top/s<=6)||1,X=t=>44+t/3*(w-56),Y=v=>h-34-v/top*(h-52);
+  const line=(y0,y1)=>hover==null?'':`<line x1="${X(P[hover])}" x2="${X(P[hover])}" y1="${y0}" y2="${y1}" stroke="var(--soft)"/>`,path=(m,f)=>`<polyline fill="none" stroke="${col(m)}" stroke-width="2.2" stroke-dasharray="${dash(m)}" points="${P.map((t,i)=>X(t)+','+f(i)).join(' ')}"/>`,dot=(m,y)=>hover==null?'':`<circle cx="${X(P[hover])}" cy="${y}" r="4.5" fill="${col(m)}" stroke="var(--bg)" stroke-width="2"/>`;
+  let g='';for(let v=0;v<=top;v+=step)g+=`<line x1="44" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="38" y="${Y(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+  g+=HP.map(t=>`<text x="${X(t)}" y="${h-16}" text-anchor="middle">${t}</text>`).join('')+`<text x="${X(1.5)}" y="${h}" text-anchor="middle">Period (s)</text><text x="2" y="10">${lv?'Spectral acceleration (g), weighted SA for B and B_E':'Uniform hazard spectrum (g)'}</text>`+line(18,h-34);
+  for(const m of ms)g+=path(m,i=>Y(val(m,i)))+dot(m,Y(val(m,hover??0)));e.innerHTML=g;
+  /* true return period of the weighted ordinates */
+  const s=$('strip'),hy=ms.filter(m=>U[m].years);s.style.display=hy.length?'':'none';
+  if(hy.length){const H=128,y=(m,i)=>U[m].years[r*n+i],all=hy.flatMap(m=>P.map((_,i)=>y(m,i))),lo=Math.min(...all,R),hi=Math.max(...all,R),pad=(hi-lo)*.1||1,Z=v=>H-12-(v-lo+pad)/(hi-lo+2*pad)*(H-36),st=[5,10,20,25,50,100,200,250,500,1000].find(q=>(hi-lo)/q<=3.2)||1000;
+    let q=`<text x="2" y="12">True return period of the 2011 weighted SA (years)</text>`;for(let v=Math.ceil((lo-pad*.6)/st)*st;v<=hi+pad*.6;v+=st)if(Math.abs(Z(v)-Z(R))>14)q+=`<line x1="44" x2="${w-12}" y1="${Z(v)}" y2="${Z(v)}" stroke="var(--line)"/><text x="38" y="${Z(v)+4}" text-anchor="end">${num(v)}</text>`;
+    q+=`<line x1="44" x2="${w-12}" y1="${Z(R)}" y2="${Z(R)}" stroke="var(--ink)" stroke-dasharray="2 4"/><text x="38" y="${Z(R)+4}" text-anchor="end" style="fill:var(--ink)">${num(R)}</text>`+line(20,H-8);for(const m of hy)q+=path(m,i=>Z(y(m,i)))+dot(m,Z(y(m,hover??0)));s.innerHTML=q}
+  const i=hover??+$('mt').value,k=r*n+i;
+  $('read').innerHTML=`<tr><th>${imt(P[i])}</th><th>UHS (g)</th><th>Return period (years)</th><th>2011 weighted SA (g)</th><th>Its true return period (years)</th></tr>`+ms.map(m=>`<tr><td>Model ${m}</td><td>${num(U[m].rate[k],3)}</td><td>${num(R)}</td><td>${num(U[m].sa[k],3)}</td><td>${num(U[m].years?U[m].years[k]:R)}</td></tr>`).join('');
+  $('tab').innerHTML=`<tr><th>Period (s)</th>${ms.map(m=>`<th>${m} UHS (g)</th>${U[m].years?`<th>${m} weighted SA (g)</th><th>Its true return period (years)</th>`:''}`).join('')}</tr>`+P.map((t,i)=>`<tr><td>${t||'PGA'}</td>${ms.map(m=>`<td>${U[m].rate[r*n+i].toFixed(4)}</td>${U[m].years?`<td>${U[m].sa[r*n+i].toFixed(4)}</td><td>${num(U[m].years[r*n+i])}</td>`:''}`).join('')}</tr>`).join('');
+}
+/* deaggregation */
+const sci=(x,n)=>x.toFixed(n).replace('-','−');
+function limits(R){const B=M.bins;let far=300,top=0;for(const d of R){d.col=new Float32Array(B.m*B.r);for(let c=0;c<d.col.length;c++){let t=0;for(let k=0;k<B.e;k++)t+=d.cube[c*B.e+k];d.col[c]=t;if(t>=.01)far=Math.max(far,(c%B.r+1)*B.dr);top=Math.max(top,t)}}return{far,top:top*1.04}}
+function plot(cv,d,L){
+  const w=cv.clientWidth,h=cv.clientHeight,q=devicePixelRatio||1,g=cv.getContext('2d'),B=M.bins;cv.width=w*q;cv.height=h*q;g.scale(q,q);g.clearRect(0,0,w,h);
+  const soft=getComputedStyle(cv.closest('.p').querySelector('dt')).color,line=getComputedStyle(cv.closest('.p')).borderTopColor;
+  const A=az*Math.PI/180,E=27*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A),se=Math.sin(E),ce=Math.cos(E),mag=Math.ceil((8.5-B.m0)/B.dm),k=Math.min(w/1.98,(h-48)/1.27),cy=(h-1.27*k-38)/2+.65*k;
+  const T=(x,y,z)=>{const u=x-.5,v=y-.5;return[w/2-12+k*(-sa*u+ca*v)*1.02,cy+k*(se*(ca*u+sa*v)-ce*(z-.33)*.98)]};
+  const xf=ca>0?1:0,yf=sa<0?0:1,Z=.7,poly=(p,f,s)=>{g.beginPath();p.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=.35;g.stroke()}},seg=(a,b)=>{g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=line;g.lineWidth=1;g.stroke()};
+  g.font='13px "Source Sans 3",system-ui,sans-serif';g.fillStyle=soft;g.textAlign='center';g.textBaseline='middle';
+  const zs=[.1,.2,.5,1,2,5,10,20].find(s=>L.top/s<=5)||20,ds=L.far>400?200:100;
+  for(let v=0;v<=L.top;v+=zs){const z=v/L.top*Z;seg(T(1-xf,0,z),T(1-xf,1,z));seg(T(0,1-yf,z),T(1,1-yf,z));const p=T(1-xf,yf,z);g.textAlign='right';g.fillText(+v.toFixed(1),p[0]-6,p[1])}
+  g.textAlign='center';
+  for(let m=5;m<=8;m++){const x=(m-B.m0)/(8.5-B.m0);seg(T(x,0,0),T(x,1,0));const p=T(x,yf+(yf?.09:-.09),0);g.fillText(m,...p)}
+  for(let r=0;r<=L.far;r+=ds){const y=r/L.far;seg(T(0,y,0),T(1,y,0));const p=T(xf+(xf?.1:-.1),y,0);g.fillText(r,...p)}
+  let p=T(.5,yf+(yf?.22:-.22),0),side=T(.5,yf,0)[0]<T(xf,.5,0)[0];g.textAlign=side?'right':'left';g.fillText('Magnitude',p[0],p[1]+10);p=T(xf+(xf?.2:-.2),.5,0);g.textAlign=side?'left':'right';g.fillText('Distance (km)',p[0]-(side?8:-8),p[1]+16);p=T(1-xf,yf,Z);g.textAlign='left';g.fillText('%',p[0]-16,p[1]-14);
+  const cs=[];for(let c=0;c<d.col.length;c++)if(d.col[c]>=.01){const i=Math.floor(c/B.r),j=c%B.r;if(i<mag)cs.push([c,(i+.1)/mag,(i+.9)/mag,(j+.1)*B.dr/L.far,(j+.9)*B.dr/L.far])}
+  cs.sort((a,b)=>(ca*(a[1]+a[2])+sa*(a[3]+a[4]))-(ca*(b[1]+b[2])+sa*(b[3]+b[4])));d.hit=[];
+  for(const[c,x0,x1,y0,y1]of cs){const x=ca>0?x1:x0,y=sa<0?y0:y1;let z=0,cap;for(let e=0;e<B.e;e++){const v=d.cube[c*B.e+e];if(!v)continue;const t=z+v/L.top*Z,C=M.colours[e];if(v>=.1*d.col[c])cap=C;poly([T(x,y0,z),T(x,y1,z),T(x,y1,t),T(x,y0,t)],`rgb(${C.map(a=>a*.74)})`,'rgba(255,255,255,.45)');poly([T(x0,y,z),T(x1,y,z),T(x1,y,t),T(x0,y,t)],`rgb(${C.map(a=>a*.93)})`,'rgba(255,255,255,.45)');z=t}
+    const f=[T(x0,y0,z),T(x1,y0,z),T(x1,y1,z),T(x0,y1,z)];poly(f,`rgb(${cap||M.colours[8]})`,'rgba(255,255,255,.45)');const b=[T(x0,y0,0),T(x1,y0,0),T(x1,y1,0),T(x0,y1,0)],xs=[...f,...b].map(a=>a[0]),ys=[...f,...b].map(a=>a[1]);d.hit.push([c,Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)])}
+}
+function panels(){
+  const box=$('panels');if(!D){box.innerHTML='';return}
+  const R=D.filter(d=>on[d.model]),B=M.bins,L=limits(R);W=box.clientWidth,T0=M.targets[+$('target').value],kt=M.returns.indexOf(T0.ret)*M.periods.length+M.periods.indexOf(T0.period);box.style.setProperty('--n',W<860?1:R.length==4&&W<2300?2:Math.min(R.length,W<1400?2:4));
+  const G=R.map(d=>{const g={};M.sources.forEach((s,i)=>{if(d.shares[i]>0){(g[s.group]??={c:s.woo?'var(--b)':'var(--a)',t:0,p:[]});g[s.group].t+=d.shares[i]*100;g[s.group].p.push([s.name,d.shares[i]*100])}});return g}),sum={};
+  G.forEach(g=>Object.entries(g).forEach(([k,v])=>sum[k]=(sum[k]||0)+v.t));const order=Object.keys(sum).sort((a,b)=>sum[b]-sum[a]),mx=Math.max(...G.flatMap(g=>Object.values(g).map(v=>v.t)));
+  box.innerHTML=R.map((d,n)=>{const s=d.s,g=G[n],dl=a=>`<dl>${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,rows=order.filter(k=>g[k]?.t>=.5),rest=order.filter(k=>g[k]&&g[k].t<.5).reduce((a,k)=>a+g[k].t,0);
+    const row=(name,sub,t,p,c)=>`<div class="r"><div>${esc(name)}<small>${esc(sub)}</small></div><div class="bar"><span style="width:${t/mx*70}%">${p.map(q=>`<i style="width:${Math.max(q[1]/t*100-1.5,.6)}%;background:${c}"></i>`).join('')}</span>${t.toFixed(1)}%</div></div>`;
+    return`<div class="p"><h3>Model ${esc(d.model)}, ${imt(M.targets[+$('target').value].period)} = ${s.iml.toFixed(3)} g</h3><p class="soft">True return period: ${num(T0.ret)} years${U[d.model].years?`<br>2011 weighted SA: ${num(U[d.model].sa[kt],3)} g, true return period ${num(U[d.model].years[kt])} years`:W>=860&&R.some(x=>U[x.model].years)?'<br>&nbsp;':''}</p><div class="m"><div><b>Mean source</b>${dl([['Magnitude',`${s.m.toFixed(1)} ± ${s.ms.toFixed(1)}`],['Distance',`${s.r.toFixed(0)} ± ${s.rs.toFixed(0)} km`],['Epsilon',`${sci(s.e,1)} ± ${s.es.toFixed(1)}`]])}</div><div><b>Mode, M–R</b>${dl([['Magnitude',s.m2.toFixed(1)],['Distance',s.r2.toFixed(0)+' km'],['Share',(100*s.c2).toFixed(1)+'%']])}</div><div><b>Mode, M–R–ε</b>${dl([['Magnitude',s.m3.toFixed(1)],['Distance',s.r3.toFixed(0)+' km'],['Epsilon',Math.abs(s.e3)>4?(s.e3>0?'> 4':'< −4'):sci(+s.e3.toFixed(2),Number.isInteger(+s.e3.toFixed(2))?0:2)],['Share',(100*s.c3).toFixed(1)+'%']])}</div></div>
+<div class="g"><div>${rows.map(k=>row(k,g[k].p.filter(q=>q[1]>.05).sort((a,b)=>b[1]-a[1]).map(q=>q[0]).join(', '),g[k].t,g[k].p.sort((a,b)=>b[1]-a[1]),g[k].c)).join('')}${rest>=.05?row('Other zones','',rest,[['',rest]],'var(--a)'):''}</div><canvas data-n="${n}" role="img" aria-label="Contribution by magnitude, distance and epsilon"></canvas></div></div>`}).join('');
+  box.querySelectorAll('canvas').forEach(c=>{const d=R[c.dataset.n];plot(c,d,L);c.onpointermove=ev=>{if(ev.buttons){az=((az-ev.movementX*.5+180)%360+360)%360-180;box.querySelectorAll('canvas').forEach(k=>plot(k,R[k.dataset.n],L));$('tip').style.display='none';return}
+    const b=c.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top,k=d.hit.findLast(t=>x>=t[1]&&x<=t[2]&&y>=t[3]&&y<=t[4]),t=$('tip');if(!k){t.style.display='none';return}const i=Math.floor(k[0]/B.r),j=k[0]%B.r;
+    t.innerHTML=`Mw ${(B.m0+i*B.dm).toFixed(1)}–${(B.m0+(i+1)*B.dm).toFixed(1)}, ${j*B.dr}–${(j+1)*B.dr} km<br>${d.col[k[0]].toFixed(2)}% of the hazard`;t.style.display='block';t.style.left=Math.min(ev.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=ev.clientY+14+'px'};c.onpointerdown=ev=>c.setPointerCapture(ev.pointerId);c.onpointerleave=()=>$('tip').style.display='none'});
+}
+async function go(move){
+  const lat=+$('lat').value,lon=+$('lon').value,me=++busy;if(!M||$('lat').value===''||$('lon').value==='')return;
+  const[i,km]=nearest(lat,lon);if(km>5){$('note').textContent=`The nearest grid site is ${km.toFixed(0)} km from that location. Choose a point on land.`;return}
+  try{const t=M.targets[+$('target').value]||null,[u,d]=await Promise.all([uhs(i),deagg(i,t)]);if(me!=busy)return;site=i;D=d;U=u;const p=placeOf(i),la=(S[2*i+1]/1e5).toFixed(3),lo=(S[2*i]/1e5).toFixed(3);
+    $('where').textContent=`${p.name}: ${la}, ${lo}`;$('note').textContent=`${num(M.returns[+$('rp').value])} years. Site is ${km.toFixed(1)} km from your location. ${M.vs30}.`;
+    $('dh').textContent=d?`${p.name}: ${la}, ${lo}`:'Deaggregation';$('ds').textContent=d?`${imt(t.period)}, ${num(t.ret)} years (${Math.round(100*(1-Math.exp(-50/t.ret)))}% in 50 years). ${M.vs30}.`:t?`Available for ${M.places.filter(p=>p.targets.includes(t.name)).map(p=>p.name).join(', ')}. Choose one of these to see it.`:'';$('ramp').hidden=!d;
+    pick(move);chart();panels();if(fresh)requestAnimationFrame(()=>{lm.invalidateSize({pan:false});fit()})}catch(x){$('note').textContent=`Could not load this site (${x.message}).`}
+}
+async function boot(){
+  try{const r=await fetch('index.json');if(!r.ok)throw Error(`index.json: ${r.status}`);M=await r.json();[C,ZN]=await Promise.all(['coast.json','zones.json'].map(async u=>{const q=await fetch(u);if(!q.ok)throw Error(`${u}: ${q.status}`);return q.json()}));S=new Int32Array(await part('sites.bin',0,M.sites*8))}catch(x){$('where').textContent='The grid did not load';$('note').textContent=x.message;return}
+  on=Object.fromEntries(M.models.map(m=>[m,true]));$('place').insertAdjacentHTML('beforeend',M.places.map(p=>`<option>${esc(p.name)}</option>`).join(''));
+  $('rp').innerHTML=M.returns.map((r,i)=>`<option value="${i}">${num(r)} years</option>`).join('');$('rp').value=M.returns.indexOf(2475);$('mt').innerHTML=M.periods.map((t,i)=>`<option value="${i}">${imt(t)}</option>`).join('');$('mt').value=M.periods.indexOf(.2);$('mm').innerHTML=M.models.map(m=>`<option>${m}</option>`).join('');$('mm').value='B_E';$('target').innerHTML=M.targets.map((t,i)=>`<option value="${i}">${imt(t.period)}, ${num(t.ret)} years</option>`).join('');$('target').value=Math.max(0,M.targets.findIndex(t=>t.period==.2&&t.ret==2475));
+  $('keys').innerHTML=M.models.map(m=>`<label><input type="checkbox" id="k${m}" checked><svg viewBox="0 0 28 10"><line x2="28" y1="5" y2="5" stroke="${col(m)}" stroke-width="2.5" stroke-dasharray="${dash(m)}"/></svg>${m}</label>`).join('');$('foot').textContent=M.note;$('tl').hidden=$('dk').hidden=!M.targets.length;document.querySelector('.de').hidden=!M.targets.length;
+  document.querySelector('.ramp i').style.background=`linear-gradient(90deg,${M.colours.map(c=>`rgb(${c})`).join()})`;
+  for(const m of M.models)$('k'+m).onchange=e=>{on[m]=e.target.checked;if(!M.models.some(x=>on[x])){on[m]=e.target.checked=true}chart();panels()};
+  $('f').onsubmit=e=>e.preventDefault();mapSetup();
+  const shade=()=>colour().catch(x=>$('lt').textContent=`Map values did not load (${x.message})`);
+  for(const i of['lat','lon'])$(i).onchange=()=>go(true);$('target').onchange=()=>go();$('rp').onchange=()=>{shade();go()};$('mm').onchange=shade;$('mt').onchange=()=>{shade();chart()};$('lv').onchange=()=>{shade();chart()};$('op').oninput=()=>cells.setOpacity(1-$('op').value/100);
+  $('place').onchange=()=>{const p=M.places.find(p=>p.name==$('place').value);fresh=true;fit();if(p&&(site<0||placeOf(site)!=p)){$('lat').value=p.at[1];$('lon').value=p.at[0];go()}};
+  $('strip').onpointermove=$('chart').onpointermove=e=>{if(!M)return;const b=$('chart').getBoundingClientRect(),t=(e.clientX-b.left-44)/(b.width-56)*3;let k=0;M.periods.forEach((p,i)=>{if(Math.abs(p-t)<Math.abs(M.periods[k]-t))k=i});chart(k)};$('strip').onpointerleave=$('chart').onpointerleave=()=>chart();
+  const ro=new ResizeObserver(()=>{lm.invalidateSize({pan:false});if(fresh)fit();chart();if(D)panels()});ro.observe(document.body);shade();go();
+}
+boot();
+}
+</script>
+</body>
+</html>

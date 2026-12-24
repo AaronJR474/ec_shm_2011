@@ -1,5 +1,7 @@
 """Checks on the direct solver, the adopted screen, site terms, XML and HDF5."""
 
+import shutil
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -14,6 +16,7 @@ from ec_psha_2011 import (
     load_deaggregations,
     load_model,
     save_deaggregations,
+    storage,
 )
 from ec_psha_2011.ground_motion import instance, motion, zhao_site
 from ec_psha_2011.models import ROOT, catalogue, zones
@@ -21,6 +24,21 @@ from ec_psha_2011.woo import EDGES, YEARS, node_rates
 
 POS = (-61.5, 10.65)
 DOM = (-61.32, 15.42)
+
+
+def test_model_data_identity(tmp_path, monkeypatch):
+    """Saved files stay readable beside unrelated files and with Windows line endings."""
+    before = storage._inputs()
+    copy = tmp_path / "data"
+    shutil.copytree(storage.DATA, copy)
+    (copy / "source_zones/notes.txt").write_text("unrelated")
+    table = copy / "source_zones/zone_parameters.csv"
+    text = table.read_bytes().replace(b"\r\n", b"\n")
+    table.write_bytes(text.replace(b"\n", b"\r\n"))
+    monkeypatch.setattr(storage, "DATA", copy)
+    assert storage._inputs() == before
+    table.write_bytes(text + b" ")
+    assert storage._inputs() != before
 
 
 def test_site_corrections():
@@ -72,7 +90,7 @@ def test_completeness_applies_to_event_rates_only():
     assert screened[1] == all_events[1] > 0
 
 
-def test_config(tmp_path):
+def test_config(tmp_path, monkeypatch):
     src = (ROOT / "models/model_B_E.xml").read_text(encoding="utf-8")
     copy = tmp_path / "test.xml"
     copy.write_text(
@@ -81,6 +99,16 @@ def test_config(tmp_path):
     )
     m = load_model(copy)
     assert m.empty_node_depth == "split" and not m.screen_events
+    assert m.modified and not load_model("B_E").modified
+    # A local edit of the installed XML must also be flagged.
+    from ec_psha_2011 import models
+
+    (tmp_path / "models").mkdir()
+    (tmp_path / "models/model_B_E.xml").write_text(copy.read_text())
+    with monkeypatch.context() as patch:
+        patch.setattr(models, "ROOT", tmp_path)
+        assert load_model("B_E").modified
+
     for part, value in [
         ("0.65", "0.7"),
         ("regional", "unknown"),

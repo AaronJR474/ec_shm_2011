@@ -1,0 +1,8 @@
+id,time,latitude,longitude,depth,mag,magType,zone,source,pref_proxy,pref_source,mw_proxy,preferred_kept,preferred_parent,Lai_kept,Lai_parent,Lai_MD16.26_kept,Lai_MD16.26_parent,preferred_converted_kept,preferred_converted_parent,preferred_MD16.26_kept,preferred_MD16.26_parent,Lai_rounded_kept,Lai_rounded_parent
+usp000jxfc,2012-12-27 05:36:12.060+00:00,13.006,-58.002,10.0,5.3,mb,3,Mw,5.65176,mb,5.24,True,,True,,True,,True,,True,,True,
+pr2022128001,2022-05-08 13:32:58.400+00:00,18.9755,-64.3585,25.0,5.5,ml,6,Mw,5.5,ML,5.0,True,,True,,True,,True,,True,,True,
+pr2023343002,2023-12-09 14:27:22.410+00:00,18.8785,-64.3833,7.0,5.7,ml,7,Mw,5.7,ML,5.1,True,,True,,True,,True,,True,,True,
+pr2024136000,2024-05-15 00:30:11.410+00:00,19.2698,-67.4235,7.0,5.6,ml,6,Mw,5.6,ML,4.8,True,,True,,True,,True,,True,,True,
+pr2025056002,2025-02-25 05:48:55.100+00:00,19.4565,-68.0846,46.0,5.85,ml,6,Mw,5.85,ML,5.4,True,,False,pr2025175000,False,pr2025175000,True,,True,,False,pr2025175000
+pr2025124000,2025-05-04 06:58:24.280+00:00,18.9858,-64.316,20.0,5.63,ml,6,Mw,5.63,ML,5.3,True,,True,,True,,True,,True,,True,
+pr2025175000,2025-06-24 02:45:43.620+00:00,19.2245,-68.1103,68.0,5.7,mw,8,Mw,5.7,Mw,5.7,False,pr2025056002,True,,True,,False,pr2025056002,False,pr2025056002,True,

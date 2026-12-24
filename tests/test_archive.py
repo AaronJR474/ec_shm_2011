@@ -12,8 +12,10 @@ OUT = Path(__file__).resolve().parents[1] / "validation/results"
 
 
 def test_published_scores():
-    left = load_curves(OUT / "B.npz").spectra()
-    right = load_curves(OUT / "B_E.npz").spectra()
+    from validation.validate import reference_frame
+
+    left = reference_frame(load_curves(OUT / "B.npz"))
+    right = reference_frame(load_curves(OUT / "B_E.npz"))
     keys = ["site", "period", "return_period"]
     data = left.merge(right, on=keys, validate="1:1")
     scores = pd.read_csv(OUT / "scores.csv").query("site=='all'")
@@ -48,7 +50,7 @@ def test_example_outputs(suffix):
             assert (x >= 0).all() and x.shape == (40, 120, 34)
             assert x.sum() == pytest.approx(d["total_rate"], rel=1e-12)
             assert x.sum() == pytest.approx(1 / 2475 if suffix else row.rate, rel=1e-10)
-            assert str(d["basis"]) == ("rate" if suffix else "uhs")
+            assert str(d["basis"]) == ("rate" if suffix else "weighted_sa")
             df = pd.read_csv(file.with_suffix(".csv"))
             assert df.rate.sum() == pytest.approx(x.sum(), abs=1e-13)
             assert df.fraction.sum() == pytest.approx(1.0)

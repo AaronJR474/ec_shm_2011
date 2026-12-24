@@ -1,4 +1,12 @@
-"""Site-centred Woo kernel and the two higher-magnitude background intervals."""
+"""Catalogue seismicity in a 300 km window about each site.
+
+Use 10 km cells. Each event contributes the density
+(1 + r²/H²)^(-3/2) / (2πH²) per km², multiplied by 100 km², its magnitude
+probability and the inverse observation duration in years. H² includes
+epicentral variance. The finite grid does not redistribute the omitted tail.
+Lai et al. (2011), Table 5.10, separates the deep groups at depth >30 km
+for Kanno and >=50 km for Zhao. Both use the complete Appendix A catalogue.
+"""
 
 import numpy as np
 from scipy.spatial.distance import cdist
@@ -32,7 +40,13 @@ def bandwidth(ev):
 
 
 def background(mw, peak):
-    """Fit annual cumulative counts and distribute two bounded GR bands uniformly."""
+    """Return (upper magnitude, annual rate) pairs above the local maximum.
+
+    Fit cumulative annual counts to complete observations. Represent each
+    0.25-wide band by its upper edge. The caller distributes the band rate
+    over all nodes. Return no bands for fewer than five observations, fewer
+    than two supported thresholds or a non-decreasing recurrence fit.
+    """
     counts = np.histogram(mw, EDGES)[0] / YEARS
     cum = np.cumsum(counts[::-1])[::-1]
     use = cum > 0

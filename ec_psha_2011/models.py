@@ -2,8 +2,9 @@
 
 import json
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,9 @@ from .constants import ZONES
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 SOURCE = DATA / "source_zones"
+# Reference hash of zone_parameters.csv, normalised to LF on all platforms.
+PUBLISHED_TABLE = "722497fd9c028c38825e61b4001f4380a3ab061579df04a77cd46356cd069299"
+RECURRENCE = ("published", "class_edge")
 MODELS = ("A", "A_E", "B", "B_E")
 DEEP_KANNO = {4, 5, 8, 10, 11, 15}  # Lai et al., Appendix B.4
 
@@ -32,13 +36,39 @@ class Model:
     empty_node_depth: str | None
     screen_events: bool
     zone_ids: tuple[int, ...]
+    recurrence: str = "published"
+    zone_table_sha256: str = PUBLISHED_TABLE
+
+    def __post_init__(self):
+        if self.recurrence not in RECURRENCE:
+            raise ValueError("zone_rates must be 'published' or 'class_edge'.")
+
+    @property
+    def modified(self):
+        """True for altered model settings, the class-edge test or a changed zone table."""
+        experimental = self.name.endswith("_E")
+        hybrid = self.name.startswith("B")
+        fallback = "regional" if experimental else "nearest"
+        return (
+            self.recurrence != "published"
+            or self.zone_table_sha256 != PUBLISHED_TABLE
+            or self.zone_ids != ZONES
+            or self.weights != ((0.65, 0.15, 0.20) if hybrid else (1.0, 0.0, 0.0))
+            or self.background_seismicity != hybrid
+            or self.kanno_coefficients != ("printed" if experimental else "hazardlib")
+            or self.sz1 != ("empirical_line" if experimental else "point")
+            or self.empty_node_depth != (fallback if hybrid else None)
+            or self.screen_events != (hybrid and experimental)
+        )
 
     @property
     def hybrid(self):
+        """Whether the two catalogue branches contribute alongside the area model."""
         return self.weights[0] < 1
 
     @property
     def area_name(self):
+        """Return the corresponding area model ID, A or A_E."""
         return self.name.replace("B", "A")
 
 
@@ -48,14 +78,55 @@ def _flag(value):
     return value == "true"
 
 
-def load_model(name="B"):
-    """Read a model ID, an XML file path, or a previously parsed Model.
+def table_digest():
+    """Identify the actual input table. Ignore CRLF differences on Windows."""
+    raw = (SOURCE / "zone_parameters.csv").read_bytes().replace(b"\r\n", b"\n")
+    return sha256(raw).hexdigest()
 
-    A copied XML may reduce the area zone list or change the hybrid weights.
-    IDs describe the model family. The full settings are stored with each result.
+
+@lru_cache(maxsize=1)
+def _activate_table(digest):
+    """Invalidate derived geometry on the first load after a local CSV change."""
+    zones.cache_clear()
+    arc_depths.cache_clear()
+    return digest
+
+
+def load_model(name="B_E", *, zone_rates=None):
+    """Read a model by name or from a copied XML file.
+
+    B_E is the calibrated hybrid and B the original reconstruction. A and A_E contain the
+    area sources of each alone. A copied XML may shorten the list of area zones or change
+    the hybrid weights. The complete settings are stored with each result.
+
+    Parameters
+    ----------
+    name : str, path or Model
+        "A", "A_E", "B", "B_E", an XML path or a model that is already loaded.
+    zone_rates : str, optional
+        "published" or "class_edge" area rates. None follows the XML.
+
+    Returns
+    -------
+    Model
+        Settings for calculate and run_grid.
+
+    Raises
+    ------
+    ValueError
+        For an unknown name, invalid XML settings or a zone table that has changed since
+        the model was loaded.
+
+    Examples
+    --------
+    >>> load_model("B").weights
+    (0.65, 0.15, 0.2)
     """
+    digest = _activate_table(table_digest())
     if isinstance(name, Model):
-        return name
+        if name.zone_table_sha256 != digest:
+            raise ValueError("Zone table changed since model loading. Reload the model first.")
+        return name if zone_rates is None else replace(name, recurrence=zone_rates)
     code = str(name).strip().upper()
     code = {"AE": "A_E", "BE": "B_E"}.get(code, code)
     if code in MODELS:
@@ -80,7 +151,8 @@ def load_model(name="B"):
         if hybrid and set(woo) != {"fallback", "background", "screen_events"}:
             raise ValueError("Woo requires fallback, background and screen_events.")
         if (
-            set(area) != {"sz1", "zones"}
+            set(area) - {"rates"} != {"sz1", "zones"}
+            or area.get("rates", "published") not in RECURRENCE
             or set(w) != {"area", "woo_kanno", "woo_zhao"}
             or set(root.find("kanno").attrib) != {"coefficients"}
             or sorted(c.tag for c in root)
@@ -97,6 +169,8 @@ def load_model(name="B"):
             woo.get("fallback"),
             _flag(woo.get("screen_events", "false")),
             ids,
+            area.get("rates", "published") if zone_rates is None else zone_rates,
+            digest,
         )
     except (KeyError, AttributeError, ET.ParseError) as exc:
         raise ValueError(f"Invalid model XML in {path}: {exc}") from exc
@@ -133,9 +207,36 @@ class Zone:
     branches: tuple
 
 
-def zone_table():
-    """Return a fresh copy of the source table with annual rates for Mw ≥ 4.5."""
+def edge_shift(zone_id):
+    """Half the original fitting class width in magnitude units (Lai et al., §5.3.3)."""
+    return 0.125 if zone_id == 1 else 0.25
+
+
+def zone_table(*, zone_rates="published"):
+    """Return the recurrence parameters of the 15 area zones.
+
+    Parameters
+    ----------
+    zone_rates : str
+        "published" for the coefficients of the study, or "class_edge" to move the fitted
+        line by half the original class width.
+
+    Returns
+    -------
+    DataFrame
+        One row per zone with a, b, the magnitude limits, depth, rake, tectonic type and
+        rate_per_year, the annual rate for Mw ≥ 4.5.
+
+    Examples
+    --------
+    >>> len(zone_table())
+    15
+    """
+    if zone_rates not in RECURRENCE:
+        raise ValueError("zone_rates must be 'published' or 'class_edge'.")
     df = pd.read_csv(SOURCE / "zone_parameters.csv")
+    if zone_rates == "class_edge":
+        df["a_value"] -= df.b_value * df.zone.map(edge_shift)
     df["rate_per_year"] = 10 ** (df.a_value - 4.5 * df.b_value)
     return df
 
@@ -180,7 +281,7 @@ def zones():
 
 @lru_cache(None)
 def catalogue():
-    """Appendix A events. The cached frame is read-only by convention."""
+    """Full 1,204-event Appendix A catalogue, including foreshocks and aftershocks."""
     return pd.read_csv(DATA / "catalogue/ec_catalogue_1530_2009.csv")
 
 

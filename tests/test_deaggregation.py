@@ -61,11 +61,11 @@ def test_custom_bins_mask_and_mass(name, tmp_path):
 def test_direct_solution_and_fixed_threshold():
     q = load_curves(BASE / "B.npz")
     args = {"site": 6, "period": 0.2, "return_period": 2475}
-    u = deaggregate(q, basis="uhs", **args)
+    u = deaggregate(q, basis="weighted_sa", **args)
     d = deaggregate(q, basis="rate", **args)
     assert d.total_rate * 2475 == pytest.approx(1.0, abs=1e-10)
     assert d.iml_g > u.iml_g and u.total_rate > d.total_rate
-    check = calculate(q.coords[6], periods=0.2, levels=[d.iml_g, 2.1])
+    check = calculate(q.coords[6], "B", periods=0.2, levels=[d.iml_g, 2.1])
     assert check.mean_rate[0, 0, 0] == pytest.approx(d.total_rate, rel=1e-10)
     fixed = deaggregate(q.select_zones(exclude_zones=11), site=6, period=0.2, iml_g=u.iml_g)
     share = u.contributions.query("source=='SZ11'").rate.sum()
@@ -77,7 +77,7 @@ def test_invalid_inputs():
     for args in [
         {},
         {"iml_g": 0.1, "return_period": 95},
-        {"return_period": 500, "basis": "uhs"},
+        {"return_period": 500, "basis": "weighted_sa"},
         {"iml_g": 0.0},
         {"iml_g": 0.5, "site": -1},
         {"iml_g": 1, "distance": "rrup"},

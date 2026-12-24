@@ -74,6 +74,7 @@ def _root(components, curve, log_levels, target):
     """Safeguarded Newton solve in log space. A grid estimate only seeds the iteration."""
 
     def evaluate(x):
+        """Evaluate the weighted rate and its derivative at log acceleration x."""
         value = deriv = 0.0
         for weight, args in components:
             if weight:
@@ -112,6 +113,7 @@ def _site(job, spec, zone_ids, periods, targets, levels):
     nb = len(curves)
     weights = spec.weights[:nb]
     out = np.empty((nb + 1, len(targets), len(periods)))
+    effective = np.full(out.shape[1:], np.nan)
     log_levels = np.log(levels)
     with threadpool_limits(limits=1, user_api="blas"):
         paths = list(scenarios(spec, coord, zone_ids, vel))
@@ -143,10 +145,20 @@ def _site(job, spec, zone_ids, periods, targets, levels):
                         if nb == 1
                         else _root(list(zip(weights, args)), mean, log_levels, target)
                     )
-    return out
+                    if nb == 1:
+                        if np.isfinite(out[0, t, pos]):
+                            effective[t, pos] = 1 / target
+                    elif np.isfinite(out[:-1, t, pos]).all():
+                        xw = np.dot(weights, out[:-1, t, pos])
+                        rate = sum(
+                            w * _rate_derivative(np.log(xw), *arg)[0] for w, arg in zip(weights, args)
+                        )
+                        if rate > 0:
+                            effective[t, pos] = 1 / rate
+    return out, effective
 
 
-def solve_spectra(result):
+def solve_spectra(result, *, progress=None):
     """Solve each branch and the weighted rate at every site, period and return period."""
     jobs = zip(result.coords, result.vs30, result.annual_rates.transpose(1, 0, 2, 3))
     solve = partial(
@@ -157,7 +169,19 @@ def solve_spectra(result):
         targets=1 / result.return_periods_yr,
         levels=result.iml_g,
     )
+
+    def collect(solutions):
+        # Report completed sites from the parent, including with process workers.
+        rows = []
+        for i, solved in enumerate(solutions, 1):
+            rows.append(solved)
+            if progress:
+                progress(result.model, "spectra", i, len(result.coords))
+        ordinates, effective = zip(*rows)
+        result.__dict__["_effective"] = np.stack(effective)
+        return np.stack(ordinates, axis=1)
+
     if result.workers > 1 and len(result.coords) > 1:
         with ProcessPoolExecutor(min(result.workers, len(result.coords))) as pool:
-            return np.stack(list(pool.map(solve, jobs)), axis=1)
-    return np.stack([solve(job) for job in jobs], axis=1)
+            return collect(pool.map(solve, jobs))
+    return collect(map(solve, jobs))

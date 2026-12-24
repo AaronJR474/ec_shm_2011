@@ -8,7 +8,7 @@ from shapely import contains_xy
 
 from .constants import haversine_km
 from .ground_motion import motion
-from .models import arc_depths, zones
+from .models import arc_depths, edge_shift, zones
 
 RADII = np.arange(501, dtype=float)
 
@@ -84,6 +84,10 @@ def geometry(number, sites, model):
     _, low = recurrence(z, z.limits[0])
     m, rates = recurrence(z, z.limits[1])
     rates = np.stack([np.pad(low, (0, len(m) - len(low))), rates])
+    # Moving the fitted abscissae from centres to lower edges changes only
+    # the intercept. Apply the same factor to both bounded distributions.
+    if model.recurrence == "class_edge":
+        rates *= 10 ** (-z.b * edge_shift(number))
     mass = radial_mass(z, sites)
     line = number == 1 and model.sz1 == "empirical_line"
     keep = np.ones(501, bool) if line else mass.sum(axis=0) > 0

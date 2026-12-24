@@ -1,4 +1,4 @@
-"""Study rock and site-specific ground motions in ln(g). See the report for GMM-specific conventions."""
+"""Study reference and site-specific ground motions in ln(g). See the report for GMM-specific conventions."""
 
 from functools import lru_cache
 
@@ -93,8 +93,14 @@ def motion(name, periods, mag, rjb, depth, rake, model, vs30=None):
     """Evaluate paired Mw, horizontal distance and depth (km).
 
     Return arrays of ln median and total log standard deviation, (period, scenario).
-    None selects the study rock conventions. A positive scalar in m/s
+    None selects the reference conditions used by the study. A positive scalar in m/s
     activates the GMM site terms for an exploratory site calculation.
+    For Kanno the omitted log10 site term is zero at a period-dependent
+    253–330 m/s. A numeric velocity activates Eq. 8. Zhao classes C4, C3,
+    C2 and C1 have inclusive upper limits 200, 300, 600 and 1100 m/s. CH
+    is above 1100. Atkinson–Boore 2003 uses cutoffs of 180, 360 and 760.
+    Lin–Lee and Youngs use rock from 360 and 760 m/s respectively. Sadigh
+    uses rock above 750. The NGA equations have continuous site terms.
     For a horizontal line rjb is the shortest projected distance to the segment.
     """
     rjb = np.asarray(rjb, float)

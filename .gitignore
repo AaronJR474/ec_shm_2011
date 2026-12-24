@@ -8,4 +8,21 @@ dist/
 /results/
 
 .ipynb_checkpoints/
-/examples/outputs/
+
+# Keep the eight three-site checks in a clean checkout.
+/examples/outputs/*
+!/examples/outputs/hazard_*.h5
+!/examples/outputs/deaggregation_*.h5
+
+# Only the static files of the site lookup page, written by export_web.
+!/examples/outputs/regional/
+/examples/outputs/regional/*
+!/examples/outputs/regional/lib/
+!/examples/outputs/regional/uhs/
+!/examples/outputs/regional/map/
+!/examples/outputs/regional/deagg/
+!/examples/outputs/regional/sites.bin
+!/examples/outputs/regional/coast.json
+!/examples/outputs/regional/zones.json
+!/examples/outputs/regional/index.json
+!/examples/outputs/regional/index.html

@@ -2,7 +2,7 @@
 <model name="A_E">
   <description>Cornell–McGuire area sources only. Printed Kanno coefficients and distributed SZ1 depths with finite line ruptures.</description>
   <!-- Zone numbers refer to data/source_zones/zone_parameters.csv. -->
-  <area sz1="empirical_line" zones="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"/>
+  <area rates="published" sz1="empirical_line" zones="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"/>
   <kanno coefficients="printed"/>
   <weights area="1.0" woo_kanno="0.0" woo_zhao="0.0"/>
 </model>

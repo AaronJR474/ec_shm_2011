@@ -46,13 +46,13 @@ def test_direct_run(name, tmp_path):
     np.testing.assert_allclose(
         q.annual_rates[:, :, 0], ref.annual_rates[:, [0, 3], 4], atol=2e-13, rtol=1e-11
     )
-    np.testing.assert_allclose(q.uhs[:, 0, 0], ref.uhs[[0, 3], 3, 4], rtol=1e-11)
+    np.testing.assert_allclose(q.weighted_sa[:, 0, 0], ref.weighted_sa[[0, 3], 3, 4], rtol=1e-11)
     df = q.save(tmp_path / "case")
     back = load_curves(tmp_path / "case.npz")
-    np.testing.assert_array_equal(back.uhs, q.uhs)
+    np.testing.assert_array_equal(back.weighted_sa, q.weighted_sa)
     assert df.equals(back.spectra())
     if name.startswith("B"):
-        assert not np.allclose(df[name + "_g"], df[name + "_rate_g"])
+        assert not np.allclose(df["weighted_sa_g"], df["rate_uhs_g"])
     assert (np.diff(q.mean_rate, axis=-1) <= 1e-12).all()
 
 
@@ -112,16 +112,17 @@ def test_bad_inputs_and_unreachable_target():
         with pytest.raises(ValueError):
             calculate(bad)
     assert np.isnan(invert(np.array([[0.1, 0.01, 0.0]]), np.array([1.0, 2.0, 3.0]), [1000])).all()
-    q = calculate(D, "A", periods=0, include_zones=[14], levels=[1.0, 2.0])
-    assert q.mean_rate.max() == 0 and np.isnan(q.uhs).all()
+    with pytest.warns(UserWarning, match="cutoff"):
+        q = calculate(D, "A", periods=0, include_zones=[14], levels=[1.0, 2.0])
+    assert q.mean_rate.max() == 0 and np.isnan(q.weighted_sa).all()
 
 
 def test_rate_variance():
     q = load_curves(BASE / "B.npz")
     diff = q.annual_rates[1] - q.annual_rates[2]
     np.testing.assert_allclose(
-        q.combined_rate_variance, 0.65**2 * q.area_rate_variance + 0.15 * 0.20 * diff**2
+        q.propagated_rate_variance, 0.65**2 * q.area_rate_variance + 0.15 * 0.20 * diff**2
     )
     a = q.select_zones(include_zones=1).area_only()
-    np.testing.assert_array_equal(a.combined_rate_variance, q.zone_rate_variance[0])
+    np.testing.assert_array_equal(a.propagated_rate_variance, q.zone_rate_variance[0])
     assert a.woo_rate_variance.max() == 0

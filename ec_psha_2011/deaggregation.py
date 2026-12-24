@@ -11,6 +11,7 @@ from scipy.sparse import csr_matrix
 from scipy.special import ndtr
 from threadpoolctl import threadpool_limits
 
+from . import summary as stats
 from .solve import scenarios
 
 
@@ -62,6 +63,7 @@ class _Block:
 
     @property
     def area(self):
+        """Apply the truncated residual distribution only to area sources."""
         return self.label[0] == "Area"
 
 
@@ -82,6 +84,7 @@ def _solve(blocks, levels, target):
     floor = ndtr(-3.0)
 
     def objective(log_x):
+        """Return the difference between the annual exceedance rate and its target."""
         rate = 0.0
         for b, w in zip(blocks, mass):
             p = ndtr((b.mu - log_x) / b.sigma)
@@ -98,7 +101,34 @@ def _solve(blocks, levels, target):
 
 @dataclass(frozen=True)
 class Deaggregation:
-    """Annual rate cube (Mw, distance, epsilon), bin edges, and source/GMM marginals."""
+    """Deaggregation of one model at one site and acceleration.
+
+    deaggregate and regional.read_site return this object.
+
+    Attributes
+    ----------
+    rates : array
+        Annual exceedance rate in 1/yr, with axes magnitude, distance and epsilon.
+    fractions : array
+        The same cube divided by its total.
+    mag_edges, distance_edges, epsilon_edges : array
+        Limits of the bins in Mw, km and standard deviations.
+    contributions : DataFrame
+        Rates by branch, source, ground-motion model and component.
+    iml_g : float
+        Acceleration in g.
+    total_rate : float
+        Annual exceedance rate at iml_g.
+    return_period : float or None
+        The return period that was requested, in years.
+    basis : str
+        "rate", "weighted_sa" or "fixed", as in deaggregate.
+
+    Examples
+    --------
+    >>> d = deaggregate(q, period=0.2, return_period=2475)  # doctest: +SKIP
+    >>> d.fractions.sum(axis=2)  # share by magnitude and distance  # doctest: +SKIP
+    """
 
     model: str
     site: int
@@ -116,6 +146,80 @@ class Deaggregation:
     rates: np.ndarray
     contributions: pd.DataFrame
     vs30: float | None = None
+    moments: np.ndarray | None = None
+    modified: bool = False
+    recurrence: str = "published"
+
+    def __repr__(self):
+        return (
+            f"Deaggregation({self.model}, site={self.site}, T={self.period:g} s, "
+            f"{self.basis}, {self.iml_g:.5g} g, {1 / self.total_rate:.6g} yr)"
+        )
+
+    def summary(self):
+        """Tabulate the mean source and the modal cells.
+
+        The means and standard deviations include every exceedance at the chosen acceleration.
+        The modes are the midpoints of the bins with the highest rate.
+
+        Returns
+        -------
+        DataFrame
+            Rows for the mean source, the modal magnitude–distance cell and the modal
+            magnitude–distance–epsilon cell. The columns include the bin limits and the share of
+            the total rate. A blank midpoint marks an open bin. Files from before version 0.6
+            have no mean row.
+
+        Examples
+        --------
+        >>> d.summary()[["statistic", "mw", "distance_km", "contribution"]]  # doctest: +SKIP
+        """
+        edges = (self.mag_edges, self.distance_edges, self.epsilon_edges)
+        data = stats.statistics(self.rates, edges, self.moments)
+        frame = pd.DataFrame(data, columns=stats.COLUMNS)
+        frame.insert(0, "statistic", stats.NAMES)
+        if self.moments is None:
+            frame = frame.iloc[1:].copy()
+        return frame.assign(
+            model=self.model,
+            modified=self.modified,
+            recurrence=self.recurrence,
+            site=self.site,
+            lon=self.lon,
+            lat=self.lat,
+            vs30=self.vs30,
+            period=self.period,
+            imt="PGA" if self.period == 0 else f"SA({self.period:g})",
+            distance=self.distance,
+            basis=self.basis,
+            iml_g=self.iml_g,
+            return_period=self.return_period,
+            total_rate=self.total_rate,
+            effective_return_period_yr=1 / self.total_rate,
+            annual_poe=-np.expm1(-self.total_rate),
+        )
+
+    def source_contributions(self):
+        """Sum the rates by area zone, or by depth class for the catalogue branches.
+
+        Returns
+        -------
+        DataFrame
+            One row per source with its rate, tectonic type and fraction of the total rate.
+            Catalogue sources have no zone number.
+
+        Examples
+        --------
+        >>> d.source_contributions().sort_values("fraction", ascending=False)  # doctest: +SKIP
+        """
+        from .models import zone_table
+
+        labels = {"SZ" + str(row.zone): row.tectonic_type for row in zone_table().itertuples()}
+        data = self.contributions.groupby(["branch", "source"], sort=False, as_index=False).rate.sum()
+        data["tectonic_type"] = data.source.map(labels)
+        data["group"] = data.tectonic_type.fillna(data.branch)
+        data["fraction"] = data.rate / self.total_rate
+        return data
 
     @property
     def total_rate(self):
@@ -128,11 +232,33 @@ class Deaggregation:
         return self.rates / self.total_rate
 
     def save(self, prefix):
-        """Write a lossless NPZ cube and a CSV with branch, source, GMM and component rates."""
+        """Write the cube to PREFIX.npz and the tables to CSV files.
+
+        Parameters
+        ----------
+        prefix : path
+            Destination without an extension. The rates by ground-motion model go to PREFIX.csv,
+            the sources to PREFIX_sources.csv and the statistics to PREFIX_summary.csv.
+
+        Examples
+        --------
+        >>> d.save("results/port_of_spain_SA0.2_2475")  # doctest: +SKIP
+        """
         dest = Path(prefix)
         dest.parent.mkdir(parents=True, exist_ok=True)
         fields = {k: v for k, v in vars(self).items() if k != "contributions" and v is not None}
-        np.savez_compressed(str(dest) + ".npz", **fields, total_rate=self.total_rate)
+        from . import __version__
+        from .storage import ENGINE
+
+        np.savez_compressed(
+            str(dest) + ".npz",
+            **fields,
+            total_rate=self.total_rate,
+            openquake_version=ENGINE,
+            package_version=__version__,
+        )
+        self.summary().to_csv(str(dest) + "_summary.csv", index=False)
+        self.source_contributions().to_csv(str(dest) + "_sources.csv", index=False)
         self.contributions.assign(
             model=self.model,
             site=self.site,
@@ -160,17 +286,53 @@ def deaggregate(
     distance_edges=None,
     epsilon_edges=None,
 ):
-    """Deaggregate one site in a Hazard result, using its active area zones.
+    """Deaggregate one site by magnitude, distance and epsilon.
 
-    Give either iml_g (a common threshold in g) or a return_period in years.
-    For basis='uhs' use a stored return period and the study's spectral ordinate.
-    By default (basis='rate') solve directly for the level at 1/return_period, including
-    branch weights. These thresholds usually differ for B and B_E.
+    Only the active area zones of the result are used. For many sites on land use
+    regional.run_grid.
 
-    site is a zero-based row index. period is in seconds, with 0 for PGA.
-    Choose 'r_epi' or 'r_hyp' in km, measured to the source centre. By default
-    use 0.1 Mw, 5 km and 0.25 epsilon intervals with open residual tails.
-    Narrow custom grids gain catch-all bins. Inspect the returned edges.
+    Parameters
+    ----------
+    result : Hazard
+        Result from calculate or load_curves.
+    site : int
+        Row of the site, starting at 0.
+    period : float
+        Oscillator period in seconds, with 0 for PGA. It must be in the result.
+    return_period : float, optional
+        Return period in years. Give this or iml_g.
+    iml_g : float, optional
+        Acceleration in g. Use the same value to compare two calculations.
+    basis : str, optional
+        "rate" (default) solves for the acceleration at 1/return_period on the mean curve.
+        "weighted_sa" uses the weighted ordinate of the 2011 method at a stored return
+        period. The two usually differ for B and B_E.
+    distance : str
+        "r_hyp" (default) or "r_epi", in km to the source centre.
+    mag_edges, distance_edges, epsilon_edges : sequence of float, optional
+        Increasing bin limits. The defaults are 0.1 Mw, 5km and 0.25 standard deviations
+        with open ends in epsilon. Extra bins are added if the limits miss part of the
+        source range.
+
+    Returns
+    -------
+    Deaggregation
+
+    Raises
+    ------
+    ValueError
+        For a site, period or return period outside the result, or if nothing exceeds the
+        chosen acceleration.
+
+    Examples
+    --------
+    >>> q = calculate((-61.5, 10.65), "B_E", periods=[0.2])  # doctest: +SKIP
+    >>> d = deaggregate(q, period=0.2, return_period=2475)  # doctest: +SKIP
+    >>> d.summary()  # doctest: +SKIP
+
+    Compare another model at the same acceleration:
+
+    >>> deaggregate(other, period=0.2, iml_g=d.iml_g)  # doctest: +SKIP
     """
     if not isinstance(site, Integral) or isinstance(site, bool) or not 0 <= site < len(result.coords):
         raise ValueError("Choose a valid zero-based site index.")
@@ -180,8 +342,8 @@ def deaggregate(
         raise ValueError("distance must be 'r_epi' or 'r_hyp'.")
     if basis is None:
         basis = "rate" if iml_g is None else "fixed"
-    if (return_period is None) == (iml_g is None) or basis not in ("uhs", "rate", "fixed"):
-        raise ValueError("Use iml_g alone or return_period with basis='uhs' or 'rate'.")
+    if (return_period is None) == (iml_g is None) or basis not in ("weighted_sa", "rate", "fixed"):
+        raise ValueError("Use iml_g alone or return_period with basis='weighted_sa' or 'rate'.")
     if iml_g is not None:
         if basis != "fixed":
             raise ValueError("For a specified intensity omit basis.")
@@ -190,12 +352,12 @@ def deaggregate(
         raise ValueError("A fixed threshold requires iml_g.")
     elif not np.isfinite(return_period) or return_period <= 0:
         raise ValueError("Return period must be positive and finite.")
-    elif basis == "uhs":
+    elif basis == "weighted_sa":
         if return_period not in result.return_periods_yr:
             raise ValueError('Use a stored return period or choose basis="rate".')
         (i,) = np.flatnonzero(result.periods_s == period)
         (j,) = np.flatnonzero(result.return_periods_yr == return_period)
-        iml_g = result.uhs[site, j, i]
+        iml_g = result.weighted_sa[site, j, i]
     elif (
         result.solver == "direct"
         and "_solutions" in vars(result)
@@ -213,6 +375,7 @@ def deaggregate(
     e = _edges(epsilon_edges, np.arange(-4.0, 4.01, 0.25), -np.inf, np.inf)
     cube = np.zeros(((len(m) - 1) * (len(r) - 1), len(e) - 1))
     totals = {}
+    raw = np.zeros(6)
     with threadpool_limits(limits=1, user_api="blas"):
         blocks = _scenarios(result, site, period)
         if iml_g is None:
@@ -225,6 +388,7 @@ def deaggregate(
                 # Return from shortest line distances to the original epicentral nodes.
                 p = b.operator @ p
             d = b.epi if distance == "r_epi" else np.hypot(b.epi, b.depth)
+            raw += stats.moments(z, b.area, b.weight, b.mag, d, b.operator)
             row = _index(b.mag, m) * (len(r) - 1) + _index(d, r)
             # Restrict the sparse product to occupied rows for fine custom grids.
             idx, inverse = np.unique(row, return_inverse=True)
@@ -257,4 +421,7 @@ def deaggregate(
         cube.reshape(len(m) - 1, len(r) - 1, len(e) - 1),
         table,
         result.vs30[site],
+        raw,
+        result.modified,
+        result.spec.recurrence,
     )

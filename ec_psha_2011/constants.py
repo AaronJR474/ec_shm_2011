@@ -41,7 +41,25 @@ EARTH_RADIUS_KM = 6371.0
 
 
 def poe_to_return_period(poe, years=50.0):
-    """Convert Poisson exceedance probability over the given duration to return period in years."""
+    """Convert a Poisson exceedance probability to a return period.
+
+    Parameters
+    ----------
+    poe : float or array
+        Probability of at least one exceedance, between 0 and 1.
+    years : float
+        Exposure time in years.
+
+    Returns
+    -------
+    float or array
+        Return period in years.
+
+    Examples
+    --------
+    >>> round(float(poe_to_return_period(0.10)))
+    475
+    """
     p = np.asarray(poe, dtype=float)
     if not np.all((p > 0) & (p < 1)) or not np.isfinite(years) or years <= 0:
         raise ValueError("Use 0 < probability < 1 and positive years")
@@ -49,7 +67,25 @@ def poe_to_return_period(poe, years=50.0):
 
 
 def return_period_to_poe(return_period, years=50.0):
-    """Return period -> probability of exceedance in `years` (Poisson)."""
+    """Convert a return period to a Poisson exceedance probability.
+
+    Parameters
+    ----------
+    return_period : float or array
+        Return period in years.
+    years : float
+        Exposure time in years.
+
+    Returns
+    -------
+    float or array
+        Probability of at least one exceedance.
+
+    Examples
+    --------
+    >>> round(float(return_period_to_poe(2475)), 3)
+    0.02
+    """
     rp = np.asarray(return_period, dtype=float)
     if not np.isfinite(rp).all() or (rp <= 0).any() or not np.isfinite(years) or years <= 0:
         raise ValueError("Return periods and years must be positive and finite")

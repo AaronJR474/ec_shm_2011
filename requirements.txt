@@ -25,3 +25,4 @@ scipy==1.18.1
 shapely==2.2.0
 toml==0.10.2
 threadpoolctl==3.6.0
+tqdm==4.70.2

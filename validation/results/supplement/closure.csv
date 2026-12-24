@@ -1,0 +1,8 @@
+test,max_abs_relative_difference
+direct target rate residual,1.99942284950794e-11
+alternative weights target rate residual,1.99665839417662e-11
+additional diagnostics residual,1.99671390532785e-11
+SciPy reference residual,1.9817147922651657e-11
+deaggregation at grid node,3.3306690738754696e-16
+deaggregation at mean-rate UHS,8.43769498715119e-15
+source share sum residual,1.7523649198381008e-11

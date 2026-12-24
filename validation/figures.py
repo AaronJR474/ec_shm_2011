@@ -179,7 +179,7 @@ def zones():
     f.text(
         0.055,
         0.018,
-        "Numbers identify source zones. Colours indicate the ground-motion model set. Geometry follows the supplied digitisation of Lai et al., Figs 4.14–4.15.",
+        "Numbers identify zones. Colours indicate GMM sets. Outlines digitised from Lai et al. (2011), Figs 4.14–4.15.",
         fontsize=8.9,
         color=MUTED,
     )
@@ -248,7 +248,7 @@ def catalogue():
     f.text(
         0.078,
         0.015,
-        "Lai et al., Appendix A. Depths of 0 km are shown as listed. Symbol area increases with moment magnitude.",
+        "Lai et al. (2011), Appendix A. Depths of 0km are shown as listed. Symbol area increases with moment magnitude.",
         fontsize=8.7,
         color=MUTED,
     )
@@ -260,13 +260,21 @@ COL = {"A": "#235a9f", "A_E": "#009282", "B": "#9b3e18", "B_E": "#8642a0"}
 ALTS = ["A", "A_E", "B", "B_E"]
 
 
-def spectrum_axis(ax, limit=1.8):
+def acceleration_axis(ax, include_475=False):
+    """Use identical acceleration limits across sites, with a lower tick for the 475-year curves."""
+    ax.set_yscale("log")
+    ax.set_ylim(0.035 if include_475 else 0.079, 2.32)
+    ticks = ([0.05] if include_475 else []) + [0.1, 0.2, 0.5, 1, 2]
+    ax.set_yticks(ticks, [f"{y:g}" for y in ticks])
+    ax.yaxis.set_minor_formatter(ticker.NullFormatter())
+    ax.grid(color=GRID, lw=0.65)
+
+
+def spectrum_axis(ax, include_475):
     ticks = [0, 0.2, 0.5, 1, 2, 3]
     ax.set_xticks(np.sqrt(ticks), ["PGA", "0.2", "0.5", "1", "2", "3"])
     ax.set_xlim(-0.04, np.sqrt(3) + 0.03)
-    ax.set_ylim(0, limit)
-    ax.grid(color=GRID, lw=0.65)
-    ax.set_yticks(np.arange(0, limit + 0.01, 0.4))
+    acceleration_axis(ax, include_475)
     ax.tick_params(labelsize=10)
 
 
@@ -285,7 +293,7 @@ def plot_uhs(area_only):
     for i, name in enumerate(["A"] if area_only else ["A", "B"]):
         for j, (site, label) in enumerate(SITES.items()):
             ax = axes[i, j]
-            spectrum_axis(ax)
+            spectrum_axis(ax, area_only)
             if i == 0:
                 ax.set_title(label, loc="left", fontsize=12, pad=8)
             if j == 0:
@@ -299,7 +307,7 @@ def plot_uhs(area_only):
                 x = np.sqrt(d.period)
                 color = COL[name] if rp == 2475 else "#6c839f"
                 ax.plot(
-                    x, d[name + "_g"], color=color, lw=2.2, label=f"A, {rp:,} yr" if area_only else name
+                    x, d[name + "_g"], color=color, lw=2.2, label=f"A, {rp:,}yr" if area_only else name
                 )
                 if not area_only:
                     ax.plot(
@@ -314,7 +322,9 @@ def plot_uhs(area_only):
                     mew=1.15,
                     ms=4.4,
                     ls="none",
-                    label=("2010 area UHS" if i == 0 else "2011 hybrid UHS") if rp == 2475 else "_",
+                    label=("2010 area UHS" if i == 0 else "2011 hybrid spectrum")
+                    if rp == 2475
+                    else "_",
                 )
     f.text(0.53, 0.025, "Oscillator period (s)", ha="center", fontsize=11)
     handles = []
@@ -415,7 +425,7 @@ def deagg(rate):
             ax.text(
                 0.97,
                 0.915,
-                f"{float(q['iml_g']):.3f} g",
+                f"{float(q['iml_g']):.3f}g",
                 va="top",
                 ha="right",
                 transform=ax.transAxes,
@@ -431,24 +441,24 @@ def deagg(rate):
     )
     cb.ax.tick_params(labelsize=9)
     cb.ax.set_xticklabels(["0", "0.01", "0.05", "0.1", "0.2", "0.4", "0.6", "0.8", "1"])
-    fig.text(0.53, 0.09, "Hypocentral distance (km)", ha="center", fontsize=11)
+    fig.text(0.53, 0.09, r"Hypocentral distance, $r_{\mathrm{hyp}}$ (km)", ha="center", fontsize=11)
     fig.text(
         0.53,
         0.005,
-        "Percentage of annual exceedance rate per 0.1 $M_w$ × 5 km cell",
+        "Percentage of annual exceedance rate per 0.1 $M_w$ × 5km cell",
         ha="center",
         fontsize=10,
     )
     fig.text(
         0.091,
         0.974,
-        "SA(0.2 s)   /   "
-        + ("Annual exceedance rate of 1/2,475" if rate else "At the 2,475-year UHS ordinate"),
+        "SA(0.2s)   /   "
+        + ("Annual exceedance rate of 1/2,475" if rate else "At the 2,475-year weighted SA"),
         ha="left",
         fontsize=14,
         weight="bold",
     )
-    save(fig, "06_deaggregation_rate" if rate else "07_deaggregation_uhs")
+    save(fig, "06_deaggregation_rate" if rate else "07_deaggregation_weighted_sa")
 
 
 def residuals():
@@ -485,7 +495,7 @@ def hybrid_comparison():
     data = read("comparisons")
     diag = read("branch_rates")
     f, axes = plt.subplots(2, 3, figsize=(11.8, 6.7), sharex="col")
-    f.subplots_adjust(top=0.85, hspace=0.23, wspace=0.2, left=0.078, right=0.98, bottom=0.095)
+    f.subplots_adjust(top=0.85, hspace=0.23, wspace=0.245, left=0.078, right=0.98, bottom=0.095)
     for i, (site, title) in enumerate(SITES.items()):
         ax, bx = axes[:, i]
         df = data.query("site==@site and return_period==2475").sort_values("period")
@@ -493,9 +503,11 @@ def hybrid_comparison():
         t = np.sqrt(df.period)
         ax.plot(t, df.B_E_g, c="#15677a", lw=2, label="Weighted ordinates")
         ax.plot(t, df.B_E_rate_g, c="#bf501c", lw=2, ls="--", label="Inverted mean rate")
-        ax.scatter(t, df.trace_g, s=16, c="white", edgecolors=INK, label="2011 hybrid UHS", zorder=4)
-        ax.set(title=title, ylim=(0, 2.15))
-        ax.grid(color=GRID)
+        ax.scatter(
+            t, df.trace_g, s=16, c="white", edgecolors=INK, label="2011 hybrid spectrum", zorder=4
+        )
+        ax.set_title(title)
+        acceleration_axis(ax)
         bottom = np.zeros(len(d))
         for key, color, label in zip(
             ["area", "kanno", "zhao"],
@@ -507,8 +519,8 @@ def hybrid_comparison():
             bottom += y
         bx.axhline(1, color=INK, lw=1.25, ls="--")
         bx.set_ylim(0, max(1.8, diag.query("model=='B_E' and return_period==2475").Q.max() * 1.08))
-        ticks = [0, 0.1, 0.2, 0.5, 1, 2, 3]
-        bx.set_xticks(np.sqrt(ticks), ["PGA", "0.1", "0.2", "0.5", "1", "2", "3"], fontsize=9)
+        ticks = [0, 0.2, 0.5, 1, 2, 3]
+        bx.set_xticks(np.sqrt(ticks), ["PGA", "0.2", "0.5", "1", "2", "3"], fontsize=9)
         bx.set_xlabel("Period (s)")
         if i == 0:
             ax.set_ylabel("Acceleration (g)")
@@ -531,8 +543,48 @@ def port_bars():
         fractions=d["rates"] / d["total_rate"],
         distance="r_hyp",
     )
-    fig = bars(row, title="Port of Spain  ·  B_E  ·  SA(0.2 s)  ·  2,475 yr")
+    fig = bars(row, title="Port of Spain  ·  B_E  ·  SA(0.2s)  ·  2,475yr")
+    fig.axes[0].set_xlabel(r"Magnitude, $M_w$", labelpad=9)
+    fig.axes[0].set_ylabel(r"Hypocentral distance, $r_{\mathrm{hyp}}$ (km)", labelpad=9)
+    fig.axes[0].set_zlabel("Annual rate share (%)", labelpad=6)
+    fig.axes[0].set_title(
+        "Port of Spain  ·  B_E  ·  SA(0.2s)  ·  2,475 years",
+        color=INK,
+        weight="bold",
+        pad=2,
+        fontsize=12,
+    )
+    fig.axes[0].tick_params(labelsize=9)
     save(fig, "10_port_deaggregation")
+
+
+def source_shares():
+    """Port of Spain at the mean annual rate of 1/2,475."""
+    from ec_psha_2011 import Deaggregation
+    from ec_psha_2011.plotting import source_bars
+
+    with np.load(RESULTS / "deaggregation/B_E_site6_rate.npz") as data:
+        fields = {
+            k: data[k].item() if data[k].ndim == 0 else data[k]
+            for k in data
+            if k not in ("total_rate", "package_version", "openquake_version")
+        }
+    fields["zone_ids"] = tuple(fields["zone_ids"])
+    row = Deaggregation(**fields, contributions=read("deaggregation/B_E_site6_rate"))
+    save(source_bars(row), "11_source_contributions")
+
+
+def land_points():
+    """Draw the 150 m archive and the 450 m regional grid on the OpenStreetMap outlines."""
+    from ec_psha_2011.grid import land_grid, outlines, read_grid
+    from ec_psha_2011.plotting import grid_map, regional_grid_map
+
+    coast = ROOT / "data/ec_coastlines.shp"
+    shapes, _, _ = outlines(coast)
+    sites, _ = read_grid(ROOT / "data/ec_shm_2011_grid_150m.h5")
+    save(grid_map(sites, shapes), "13_land_grid")
+    sites, _ = land_grid(coast, 450, fill_small=False)
+    save(regional_grid_map(sites, shapes), "14_regional_grid")
 
 
 if __name__ == "__main__":
@@ -546,3 +598,5 @@ if __name__ == "__main__":
     residuals()
     hybrid_comparison()
     port_bars()
+    source_shares()
+    land_points()

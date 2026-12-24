@@ -20,9 +20,9 @@ def analyse(pair):
     if name.startswith("A"):
         result = result.area_only()
     (t,) = np.flatnonzero(result.periods_s == 0.2)
-    uhs = result.uhs[site, -1, t]
+    uhs = result.weighted_sa[site, -1, t]
     k = np.abs(result.iml_g - uhs).argmin()
-    deagg = deaggregate(result, site=site, period=0.2, return_period=2475, basis="uhs")
+    deagg = deaggregate(result, site=site, period=0.2, return_period=2475, basis="weighted_sa")
     deagg.save(OUT / f"{name}_site{site}")
     at_node = deaggregate(result, site=site, period=0.2, iml_g=result.iml_g[k], distance="r_epi")
     direct = result.mean_rate[site, t, k]

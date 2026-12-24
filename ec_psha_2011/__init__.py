@@ -1,5 +1,7 @@
 """Eastern Caribbean seismic hazard and deaggregation."""
 
+__version__ = "0.6.1"
+
 from .constants import (
     DEFAULT_PERIODS,
     DEFAULT_RETURN_PERIODS,
@@ -29,5 +31,3 @@ __all__ = [
     "save_deaggregations",
     "zone_table",
 ]
-
-__version__ = "0.5.0rc1"

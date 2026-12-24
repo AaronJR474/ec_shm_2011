@@ -34,7 +34,7 @@ def compute(name):
             j = list(q.periods_s).index(period)
             idx = [list(q.return_periods_yr).index(r) for r in x.return_period]
             interval = x.return_period.to_numpy()
-            W = q.uhs[site, idx, j]
+            W = q.weighted_sa[site, idx, j]
             R = q.rate_uhs[site, idx, j]
             X = x.trace_g.to_numpy()
             rates = np.zeros((3, 4, len(idx)))

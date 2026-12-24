@@ -1,6 +1,6 @@
 # Sensitivity records
 
-These tables retain selected results from the investigations that preceded the pre-release. They are inputs to the discussion of alternatives. For the four current model definitions use the [direct validation scores](../../results/scores.csv). None of these CSV files is read by the production hazard integral.
+These tables retain selected results from the investigations that informed the model choices. They are inputs to the discussion of alternatives. For the four current model definitions use the [direct validation scores](../../results/scores.csv). None of these CSV files is read by the production hazard integral.
 
 **Table 1. Guide to the sensitivity evidence.** The six-point and grid estimates use interpolation. Rows from those investigations should not be substituted for the release’s direct solutions.
 

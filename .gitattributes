@@ -1,0 +1,2 @@
+# Keep every file byte for byte, so that SHA256SUMS also matches after a clone on Windows.
+* -text

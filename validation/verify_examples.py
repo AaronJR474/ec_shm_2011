@@ -30,7 +30,7 @@ def verify(name):
     ts = indices(ref.periods_s, q.periods_s)
     rp = indices(ref.return_periods_yr, q.return_periods_yr)
     np.testing.assert_allclose(q.mean_rate, ref.mean_rate[sites][:, ts], atol=2e-14, rtol=1e-10)
-    for key in ["uhs", "rate_uhs"]:
+    for key in ["weighted_sa", "rate_uhs", "effective_return_period_yr"]:
         other = getattr(ref, key)[np.ix_(sites, rp, ts)]
         np.testing.assert_allclose(getattr(q, key), other, rtol=1e-9)
     rows = load_deaggregations(EXAMPLES / f"deaggregation_{name}.h5")
@@ -40,6 +40,7 @@ def verify(name):
         with np.load(path, allow_pickle=False) as cube:
             for key in ("mag_edges", "distance_edges", "epsilon_edges"):
                 np.testing.assert_array_equal(getattr(row, key), cube[key])
+            np.testing.assert_allclose(row.moments, cube["moments"], rtol=1e-9)
             np.testing.assert_allclose(row.iml_g, cube["iml_g"], rtol=1e-9)
             np.testing.assert_allclose(row.rates, cube["rates"], atol=1e-17, rtol=1e-10)
     print(name, "curves, both spectra and all three rate cubes agree")

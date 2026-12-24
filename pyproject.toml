@@ -1,19 +1,21 @@
 [build-system]
-requires = ["setuptools>=70"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ec_psha_2011"
-version = "0.5.0rc1"
+version = "0.6.1"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.md"]
 description = "Eastern Caribbean seismic hazard, uniform hazard spectra and deaggregation"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = ["numpy>=2.2.6,<2.3", "scipy", "pandas>=2.2.3", "numba>=0.61.2","h5py>=3.11", "shapely>=2.1", "openquake.engine==3.26.2", "threadpoolctl>=3"]
 
 [project.optional-dependencies]
-examples = ["matplotlib>=3.8", "ipykernel>=6", "jupyterlab>=4"]
+examples = ["pyshp>=2.3", "pyproj>=3.5", "matplotlib>=3.8", "ipykernel>=6", "jupyterlab>=4", "tqdm>=4.65", "ipywidgets>=8"]
 
-test = ["pytest", "matplotlib", "pyshp>=2.3", "pyproj"]
+test = ["pytest", "matplotlib", "pyshp>=2.3", "pyproj>=3.5"]
 
 [project.scripts]
 ec-psha = "ec_psha_2011.__main__:main"
@@ -23,7 +25,7 @@ include-package-data = false
 packages = ["ec_psha_2011"]
 
 [tool.setuptools.package-data]
-ec_psha_2011 = ["models/*.xml", "data/source_zones/*", "data/catalogue/*", "data/basemap/*", "data/*.csv"]
+ec_psha_2011 = ["models/*.xml", "data/source_zones/*", "data/catalogue/*", "data/basemap/*", "data/*.csv", "web/*.html", "web/lib/*"]
 
 [tool.ruff]
 line-length = 104

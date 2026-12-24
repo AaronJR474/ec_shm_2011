@@ -16,6 +16,24 @@ PAIRS = [("A", 2010), ("A", 2011), ("B", 2011), ("A_E", 2010), ("A_E", 2011), ("
 EXPECTED = [0.0570, 0.0813, 0.0637, 0.0507, 0.0765, 0.0544, 0.0771, 0.0659]
 
 
+def reference_frame(q):
+    """Keep historical comparison columns compatible with the digitisation and plot scripts."""
+    frame = q.spectra()
+    if q.spec.hybrid:
+        frame[q.model + "_g"] = frame.weighted_sa_g
+        frame[q.model + "_rate_g"] = frame.rate_uhs_g
+    return frame.drop(
+        columns=[
+            "model",
+            "modified",
+            "recurrence",
+            "weighted_sa_g",
+            "rate_uhs_g",
+            "effective_return_period_yr",
+        ]
+    )
+
+
 def table(model, sites, recompute, workers):
     """Load a hybrid and its area component. Optionally recalculate every ordinate."""
     saved = load_curves(OUT / (model + ".npz"))
@@ -26,12 +44,12 @@ def table(model, sites, recompute, workers):
         assert np.isfinite(rates).all() and rates.min() >= 0
         assert np.diff(rates, axis=-1).max() < 1e-12
         np.testing.assert_allclose(rates, getattr(saved, field), rtol=1e-10, atol=1e-13)
-    for field in ["zone_rate_variance", "combined_rate_variance"]:
+    for field in ["zone_rate_variance", "propagated_rate_variance", "total_rate_variance"]:
         value = getattr(fresh, field)
         assert np.isfinite(value).all() and value.min() >= 0
         np.testing.assert_allclose(value, getattr(saved, field), rtol=1e-10, atol=1e-13)
-    assert np.isfinite(fresh.uhs).all()
-    frame = fresh.spectra()
+    assert np.isfinite(fresh.weighted_sa).all()
+    frame = reference_frame(fresh)
     pd.testing.assert_frame_equal(
         frame,
         pd.read_csv(OUT / (model + ".csv")),
@@ -101,10 +119,10 @@ def zone_effects(models):
     frames = []
     for model in MODELS:
         q = models[model].with_solver("interpolate")
-        sub = q.spectra().query("period==0.2 and return_period==2475 and site in (0,3,6)")
+        sub = reference_frame(q).query("period==0.2 and return_period==2475 and site in (0,3,6)")
         for n in q.zone_ids:
             masked = q.select_zones(exclude_zones=n)
-            alt = masked.spectra().loc[sub.index, model + "_g"]
+            alt = reference_frame(masked).loc[sub.index, model + "_g"]
             full = sub[model + "_g"]
             frames.append(
                 sub[KEY].assign(

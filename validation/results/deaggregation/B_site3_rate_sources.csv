@@ -1,0 +1,16 @@
+branch,source,rate,tectonic_type,group,fraction
+Area,SZ1,0.0,Upper crust (volcanic arc),Upper crust (volcanic arc),0.0
+Area,SZ2,1.5200538149855723e-10,Interface,Interface,3.762133192089286e-07
+Area,SZ3,6.926865976320615e-05,Interface,Interface,0.17143993291393497
+Area,SZ4,6.833270191826194e-08,Intraplate (slab),Intraplate (slab),0.00016912343724769806
+Area,SZ5,8.315466900069953e-05,Intraplate (slab),Intraplate (slab),0.20580780577673105
+Area,SZ10,0.0,Transition/intraplate,Transition/intraplate,0.0
+Area,SZ11,0.0,Intraplate (slab),Intraplate (slab),0.0
+Area,SZ12,0.0,Crustal,Crustal,0.0
+Area,SZ13,0.0,Crustal,Crustal,0.0
+Area,SZ14,0.0,Crustal,Crustal,0.0
+Area,SZ15,0.0,Crustal (deep),Crustal (deep),0.0
+Woo-Kanno,shallow,1.054108138005477e-05,,Woo-Kanno,0.026089176415635518
+Woo-Kanno,deep,0.00019076919308178204,,Woo-Kanno,0.47215375287740985
+Woo-Zhao,shallow,3.87076525765484e-06,,Woo-Zhao,0.009580144012695715
+Woo-Zhao,deep,4.636755084970738e-05,,Woo-Zhao,0.1147596883530256

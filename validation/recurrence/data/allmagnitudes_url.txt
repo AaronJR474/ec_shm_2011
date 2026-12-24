@@ -1,0 +1,1 @@
+https://earthquake.usgs.gov/fdsnws/event/1/query?format=xml&includeallmagnitudes=true&starttime=2005-01-01&endtime=2026-12-22&minlatitude=6&maxlatitude=22&minlongitude=-70&maxlongitude=-56&minmagnitude=3.9&eventtype=earthquake&orderby=time-asc

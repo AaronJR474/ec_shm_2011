@@ -1,0 +1,16 @@
+zone,name,type,mechanisms,depth_km,a,se_a,b,se_b,mmax_1,mmax_2,reported_rate,gmpe_set,calculated_rate,geometry_difference_pct
+1,Volcanic island arc,Volcanic arc,N+SS,19.1,4.794,0.236,1.012,0.042,6.6,6.9,1.736,V,1.7378008287493727,0.0003744961722816615
+2,"Subduction interface, north",Interface,Th,29.6,4.614,0.323,0.893,0.053,7.3,7.8,3.963,I,3.9400342764474505,0.0002915920720867807
+3,"Subduction interface, south",Interface,Th,29.4,3.216,0.208,0.725,0.034,7.0,7.5,0.899,I,0.8984625925706867,0.00032906894353788033
+4,"Intraslab, north (Lesser Antilles)",Intraplate,N,86.0,4.164,0.187,0.821,0.028,8.0,8.5,2.949,S,2.94781347660652,0.00020669470522203696
+5,"Intraslab, south (Lesser Antilles)",Intraplate,N,97.9,2.941,0.437,0.68,0.069,7.8,8.3,0.757,S,0.7603262769401814,0.00029379961487646
+6,Puerto Rico trench interface,Interface,Th+SS,32.3,4.724,0.355,0.941,0.056,7.5,8.0,3.076,I,3.086739645683863,0.0003823037039555138
+7,Puerto Rico - Virgin Islands shallow crust,Shallow crust,N,28.4,3.043,0.159,0.705,0.025,7.5,8.0,0.739,CN,0.7421641977388859,0.00045737194550995563
+8,Puerto Rico intraslab,Intraplate,N,74.5,3.64,0.585,0.81,0.097,7.4,7.9,0.993,S,0.9885530946569381,0.00026938806412698044
+9,Transition between Lesser Antilles and Puerto Rico trench,Transition,N+SS,24.4,2.961,0.206,0.727,0.037,6.4,6.9,0.489,CN,0.4892152651344176,0.0005775009658672438
+10,Transition off Tobago - east of Trinidad (SZ10A+10B),Transition/intraplate,N+SS,43.9,2.127,0.615,0.531,0.106,6.7,7.2,0.548,CN,0.546386549881854,0.0007608434913543445
+11,Paria detached slab,Intraplate,N,99.5,3.643,0.262,0.783,0.041,7.8,8.3,1.317,S,1.316739912721618,0.0004956732282788892
+12,Trinidad faults,Shallow crust,N+SS,32.5,2.58,0.37,0.664,0.067,6.4,6.9,0.391,CN,0.3908408957924021,0.0007593403062756575
+13,"El Pilar fault, east (Araya - Paria)",Shallow crust,SS+Th,23.3,3.392,0.443,0.747,0.076,6.7,7.2,1.074,CS,1.0727536478355297,0.0005806821801125157
+14,"El Pilar fault, west (Caracas - Araya)",Shallow crust,SS+Th,14.7,2.567,0.277,0.635,0.042,8.0,8.5,0.514,CS,0.5122712702645391,0.0006106126509969936
+15,South of Trinidad (Orinoco passive margin),Deep crust,SS+Th,57.3,2.825,0.268,0.699,0.046,6.6,7.1,0.478,CS,0.47807936614911906,0.00031705642808355626
