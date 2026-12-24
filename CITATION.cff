@@ -4,6 +4,14 @@ type: software
 title: Eastern Caribbean Seismic Hazard Model (2011)
 version: 0.6.1
 date-released: "2026-12-24"
+doi: 10.5281/zenodo.25607338
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25607338
+    description: Version 0.6.1
+  - type: doi
+    value: 10.5281/zenodo.25607337
+    description: All versions
 license: GPL-3.0-only
 authors:
   - given-names: Aaron
@@ -44,6 +52,15 @@ keywords:
   - earthquake engineering
   - OpenQuake
 references:
+  - type: report
+    title: Reconstructing the 2011 Eastern Caribbean seismic hazard model
+    authors:
+      - given-names: Aaron
+        family-names: Rampersad
+    year: 2026
+    month: 12
+    doi: 10.13140/RG.2.2.13629.09448
+    notes: Technical report for this software
   - type: report
     title: Assessment and Mitigation of Seismic Risk in the Eastern Caribbean Region
     authors:

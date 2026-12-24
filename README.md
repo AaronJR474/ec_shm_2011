@@ -1,5 +1,7 @@
 # Eastern Caribbean Seismic Hazard Model (2011)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25607337.svg)](https://doi.org/10.5281/zenodo.25607337)
+
 **[Interactive lookup page](https://aaronjr474.github.io/ec_shm_2011/)** · [Technical report](docs/EC_SHM_2011_report.pdf) · [Electronic supplement](docs/ec_shm_2011_scientific_validation.pdf) · [Site notebook](examples/examples.ipynb) · [Regional notebook](examples/ec_psha_deagg_full.ipynb) · [Model inputs](data/README.md) · [Validation](validation/README.md)
 
 In Trinidad, Shepherd and Lynch (2003) reported a range of 0.64–1.21g for the 2,475-year spectral acceleration at 0.2s. Bozzoni et al. (2011, Table 9) reported 1.30–1.90g for the same period and probability of exceedance, alongside the earlier range. How much of this increase can we explain from the information available to us?
@@ -377,7 +379,11 @@ The code, tests, notebooks, documentation, technical report, electronic suppleme
 
 Please credit Aaron Rampersad and the EC SHM 2011 contributors, state the version you used and cite the original studies for the model data:
 
-> Rampersad, A. and EC SHM 2011 contributors (2026). *Eastern Caribbean Seismic Hazard Model (2011)*, version 0.6.1. https://github.com/AaronJR474/ec_shm_2011
+> Rampersad, A. and EC SHM 2011 contributors (2026). *Eastern Caribbean Seismic Hazard Model (2011)*, version 0.6.1. Zenodo. https://doi.org/10.5281/zenodo.25607338
+
+This DOI refers to version 0.6.1. The DOI [10.5281/zenodo.25607337](https://doi.org/10.5281/zenodo.25607337) always leads to the latest version. To cite the technical report alone, use
+
+> Rampersad, A. (2026). *Reconstructing the 2011 Eastern Caribbean seismic hazard model.* Technical report. https://doi.org/10.13140/RG.2.2.13629.09448
 
 The material below belongs to others and keeps its own terms.
 
