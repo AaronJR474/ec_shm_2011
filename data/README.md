@@ -27,7 +27,7 @@ The [770-event catalogue](ec_catalogue_1530_2009_declustered.csv) and [event dec
 
 The outlines come from the OpenStreetMap coastline for 10–19° N and 59–64° W, the map limits in the abstract of Lai et al. (2011). We prepared the file in four steps.
 
-1. We restored the original latitudes. The working copy had been displaced to the south by a constant 0.0164527443°, or about 1.8km. The corrected vertices match OpenStreetMap to all seven decimal places.
+1. We checked the vertices against OpenStreetMap. They match to all seven decimal places.
 2. We joined 203 open segments into 29 closed islands. No gap was closed across water.
 3. We kept the 232 islands of at least 0.01km², which is one hectare. The 700 smaller rocks cover 1.2km² in total. Isla de Aves is not part of the study area and was removed.
 4. We added names. `island` holds the OpenStreetMap name, with the usual English form for the larger islands. It is blank for unnamed islets. `place` groups the islands into the 16 places used to select sites, such as Trinidad and Tobago or St Vincent and the Grenadines. A place is a practical grouping and implies no position on sovereignty. Saint Martin includes Sint Maarten.
@@ -57,4 +57,4 @@ tobago = select_sites(sites, "Tobago")                 # one island
 
 Site IDs are local to a grid. When changing the resolution use coordinates or outline IDs to compare results across grids. The [regional notebook](../examples/ec_psha_deagg_full.ipynb) generates a separate regular grid at the spacing you choose. At 450m it has 56,432 centres on 113 of the 232 outlines. Decrease the spacing to resolve smaller outlines. The notebook adds no off-grid points at any spacing. The [report](../docs/EC_SHM_2011_report.pdf) describes the corresponding source inputs and limitations.
 
-For model data cite EUCENTRE (2010), Lai et al. (2011) and Bozzoni et al. (2011). Refer to [UWI-SRC](https://uwiseismic.com/downloads/seismic-hazard-map/), [OpenStreetMap](https://www.openstreetmap.org/copyright) and [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) for the maps, coastline and plotting basemap. The [licence notice](../NOTICE.md) distinguishes original project material from supplied datasets.
+For model data cite EUCENTRE (2010), Lai et al. (2011) and Bozzoni et al. (2011). Refer to [UWI-SRC](https://uwiseismic.com/downloads/seismic-hazard-map/), [OpenStreetMap](https://www.openstreetmap.org/copyright) and [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) for the maps, coastline and plotting basemap. The [README](../README.md#licence-and-attribution) states which material belongs to others.

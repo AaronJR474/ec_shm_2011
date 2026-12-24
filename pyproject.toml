@@ -6,11 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "ec_psha_2011"
 version = "0.6.1"
 license = "GPL-3.0-only"
-license-files = ["LICENSE", "NOTICE.md"]
+license-files = ["LICENSE"]
 description = "Eastern Caribbean seismic hazard, uniform hazard spectra and deaggregation"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = ["numpy>=2.2.6,<2.3", "scipy", "pandas>=2.2.3", "numba>=0.61.2","h5py>=3.11", "shapely>=2.1", "openquake.engine==3.26.2", "threadpoolctl>=3"]
+
+[project.urls]
+Repository = "https://github.com/AaronJR474/ec_shm_2011"
+"Lookup page" = "https://aaronjr474.github.io/ec_shm_2011/"
 
 [project.optional-dependencies]
 examples = ["pyshp>=2.3", "pyproj>=3.5", "matplotlib>=3.8", "ipykernel>=6", "jupyterlab>=4", "tqdm>=4.65", "ipywidgets>=8"]

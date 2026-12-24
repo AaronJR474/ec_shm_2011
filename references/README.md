@@ -14,7 +14,7 @@ Chapters 4–6 and Appendices A and B describe the source zones, earthquake cata
 
 **Rampersad, A. (2016).** [*Deaggregation of Seismic Hazard in Trinidad.*](Rampersad_2016_Deaggregation_of_Seismic_Hazard_in_Trinidad.pdf) Special Investigative Project, CVNG 3015/3021, The University of the West Indies, St Augustine, Trinidad and Tobago, 15 April 2016.
 
-Pages 2–3 and 9–12 discuss the motivation for the study and earlier hazard estimates for Trinidad, including those of Shepherd and Lynch (2003). The repository copy retains the original research and printed page numbers. The student number, signature and assessment forms have been removed.
+Pages 2–3 and 9–12 discuss the motivation for the study and earlier hazard estimates for Trinidad, including those of Shepherd and Lynch (2003). The copy here retains the printed page numbers.
 
 ## Journal articles and maps
 
@@ -28,4 +28,4 @@ ASCE/SEI (2006). *Minimum Design Loads for Buildings and Other Structures*, ASCE
 
 ## Reuse
 
-The publications and maps retain their own terms. The copyright notice on page 2 of the Lai et al. report requires prior written permission from the rights holder and publisher for reproduction or transmission. See the [licence notice](../NOTICE.md) for the scope of the project licences.
+The publications and maps retain their own terms. The copyright notice on page 2 of the Lai et al. report requires prior written permission from the rights holder and publisher for reproduction or transmission. See [licence and attribution](../README.md#licence-and-attribution) for the scope of the project licence.

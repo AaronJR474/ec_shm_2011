@@ -97,7 +97,7 @@ The [regional notebook](../examples/ec_psha_deagg_full.ipynb) uses the [land gri
 
 Every file has `site_id`, `objectid` and `coords` (WGS84 longitude, latitude). A selection of islands adds the name to the exported spectra and curves, for example `UHS_B_E_dominica.h5`. Values are float64 with lossless compression. A file receives its final name only when it is complete.
 
-Use `nearest_site` followed by `read_site` as shown in the [README](../README.md#regional-hazard-curves-uhs-and-deaggregation). To stream every site in a deaggregation file, use `load_deaggregations`. A mean hazard curve alone cannot recover the joint distribution in magnitude, distance and residual. For separate zone curves use `calculate`.
+Use `nearest_site` followed by `read_site` as shown in the [README](../README.md#calculate-whole-islands). To stream every site in a deaggregation file, use `load_deaggregations`. A mean hazard curve alone cannot recover the joint distribution in magnitude, distance and residual. For separate zone curves use `calculate`.
 
 ### Read one grid point
 
@@ -170,6 +170,6 @@ For 56,432 sites, four models, 23 measures, 68 levels and four return periods, t
 
 The last value reflects the shared tables. The deaggregation evaluates the sources again at the stored acceleration, so its total recovers 1/R to the accuracy of that acceleration. The program stops if the difference exceeds 10⁻⁴.
 
-The lookup page stores each bin on a logarithmic 8-bit scale and leaves out bins below 5 × 10⁻⁶ of the total rate. The statistics and accelerations on the page keep their full precision. In our checks, the height of a column in the 3D plots differed from the calculation by less than 0.1 percentage points. Use the HDF5 files for further calculations.
+The lookup page stores each bin on a logarithmic 8-bit scale and leaves out bins below 5 × 10⁻⁶ of the total rate. The statistics and accelerations on the page keep their full precision. Each stored bin is within 3% of the calculated value. Use the HDF5 files for further calculations.
 
 The [regional tests](../tests/test_regional.py) cover reuse, changed settings, interruption, islands within places and the comparison with a single site. The [export tests](../tests/test_regional_export.py) decode the files of the page and compare them with the stored results.

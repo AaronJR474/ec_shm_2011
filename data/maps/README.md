@@ -23,4 +23,4 @@ The supplied set contains 47 maps. The dash marks the missing 475-year SA(0.2 s)
 
 The [validation data](../../validation/evidence/map_classes.csv) record the colour intervals read from the maps. These intervals give an approximate check on the calculated accelerations. The hand-digitised Trinidad contours are excluded from the scores. See [Section 9.2 of the technical report](../../docs/EC_SHM_2011_report.pdf) for the comparison.
 
-The maps retain the terms of their original source. See the [reference notes](../../references/) and [licence notice](../../NOTICE.md).
+The maps retain the terms of their original source. See the [reference notes](../../references/) and [licence and attribution](../../README.md#licence-and-attribution).

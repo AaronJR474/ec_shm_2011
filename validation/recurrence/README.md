@@ -10,7 +10,7 @@ The version 0.6.1 reports use the original 0.6.0 calculations as the published-r
 
 ## Check the findings
 
-Use the Python 3.12 environment for ec_psha_2011 v0.6.1, including OpenQuake hazardlib 3.26.2 and the dependency versions in the companion repository. Run from the directory containing this README. This command uses NumPy, pandas and the saved tables.
+Use the Python 3.12 environment for ec_psha_2011 v0.6.1, including OpenQuake hazardlib 3.26.2 and the dependency versions in [requirements.txt](../../requirements.txt). Run from the directory containing this README. This command uses NumPy, pandas and the saved tables.
 
 ```sh
 python src/verify.py
@@ -44,6 +44,6 @@ The `src` directory contains the validation scripts. For the original comparison
 
 ## Sources and limitations
 
-The Lai et al. (2011) report and EUCENTRE (2010) are in the companion repository under `references/`. The vector readings in `data/fig59.csv` can optionally be regenerated with PyMuPDF and `python src/digitise.py path/to/Lai_report.pdf`. The report and supplement contain the full references. The USGS [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/) snapshot was queried on 22 December 2026 through the [FDSN event service](https://earthquake.usgs.gov/fdsnws/event/1/). The two query files, preferred CSV and compact QuakeML magnitude extract are in data. Use `python src/extract.py path/to/response.xml` to recreate the magnitude list from the response to the all-magnitudes query. The live catalogue can change. Use the archived tables for repeatability.
+The Lai et al. (2011) report and EUCENTRE (2010) are in the [references folder](../../references/). The vector readings in `data/fig59.csv` can optionally be regenerated with PyMuPDF and `python src/digitise.py path/to/Lai_report.pdf`. The report and supplement contain the full references. The USGS [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/) snapshot was queried on 22 December 2026 through the [FDSN event service](https://earthquake.usgs.gov/fdsnws/event/1/). The two query files, preferred CSV and compact QuakeML magnitude extract are in data. Use `python src/extract.py path/to/response.xml` to recreate the magnitude list from the response to the all-magnitudes query. The live catalogue can change. Use the archived tables for repeatability.
 
-Counts depend on catalogue completeness, magnitude conversion and selection. The implied rates at each threshold are computed for the bounded area recurrence. They are neither Woo rates nor acceleration exceedance rates. The fitted intercepts and the original event assignments cannot be uniquely recovered from these checks. These materials are for research and are unsuitable for design or risk decisions. Original report text and figures use CC BY 4.0 and the accompanying analysis code follows the repository GPL terms. External data and publications retain their own terms.
+Counts depend on catalogue completeness, magnitude conversion and selection. The implied rates at each threshold are computed for the bounded area recurrence. They are neither Woo rates nor acceleration exceedance rates. The fitted intercepts and the original event assignments cannot be uniquely recovered from these checks. These materials are for research and are unsuitable for design or risk decisions. The text, figures and analysis code follow the repository licence, GPL v3.0. External data and publications retain their own terms.

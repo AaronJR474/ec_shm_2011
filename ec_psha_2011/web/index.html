@@ -64,11 +64,11 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;padding-block:9px}
 .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;margin-top:10px;align-items:center}.r{display:grid;grid-template-columns:minmax(84px,30%) minmax(0,1fr);gap:2px 8px;font-size:14px;line-height:1.2;margin-bottom:9px;align-items:center}.r small{display:block;font-size:13px;color:var(--soft)}.bar{display:flex;align-items:center;gap:6px}.bar span{height:clamp(15px,2.2cqi,22px);display:flex;gap:1.5px}.bar span i{display:block;height:100%;flex:none}
 canvas{width:100%;height:clamp(270px,40cqi,480px);display:block;cursor:grab;touch-action:pan-y}.ramp{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:10px}.ramp i{width:180px;height:12px;display:block}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 9px;border-radius:4px;display:none;z-index:5}
-footer{border-top:1px solid var(--line);margin-top:22px;padding-block:18px 40px;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-block:18px 40px;font-size:15px}footer a{color:inherit}
 @container(max-width:430px){.g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="de wrap"><h2 id="dh">Deaggregation</h2><p id="ds" class="soft"></p><div class="ramp" id="ramp" hidden><span>Epsilon −4</span><i></i><span>4</span><span class="soft">Drag a plot to turn all of them</span></div><div id="panels"></div></section>
-<footer><div class="wrap soft"><p id="foot"></p></div></footer>
+<footer><div class="wrap soft"><p id="foot"></p><p>These are research calculations. They have not been established as suitable for design. See the <a href="https://github.com/AaronJR474/ec_shm_2011">code, technical report and notebooks</a>.</p></div></footer>
 <div id="tip"></div>
 <script src="lib/leaflet.js"></script>
 <script>
