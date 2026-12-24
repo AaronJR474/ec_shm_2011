@@ -24,5 +24,6 @@ dist/
 !/examples/outputs/regional/sites.bin
 !/examples/outputs/regional/coast.json
 !/examples/outputs/regional/zones.json
+!/examples/outputs/regional/catalogue.json
 !/examples/outputs/regional/index.json
 !/examples/outputs/regional/index.html

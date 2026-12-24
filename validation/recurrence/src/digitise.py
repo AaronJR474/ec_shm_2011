@@ -1,7 +1,7 @@
 """Optionally re-extract the Fig. 5.9 vector markers from Lai et al. (2011).
 
-Use PyMuPDF and supply the path to the 2011 report as the sole argument.
-The distributed marker table allows the analysis without the report.
+Use PyMuPDF and supply the path to Lai et al. (2011) as the sole argument.
+The distributed marker table allows the analysis without that file.
 """
 
 import csv

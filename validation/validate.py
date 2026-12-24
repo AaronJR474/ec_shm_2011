@@ -138,7 +138,7 @@ def zone_effects(models):
 
 
 def weight_check(models):
-    """Screen Lai Fig. 6.17 weight changes using the common interpolated rate grids."""
+    """Weight changes in Lai et al. (2011), Fig. 6.17, using the common interpolated rate grids."""
     from ec_psha_2011.hazard import invert
 
     d = pd.read_csv(DATA / "alternative_weights.csv")

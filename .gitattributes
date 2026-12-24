@@ -1,2 +1,5 @@
 # Keep every file byte for byte, so that SHA256SUMS also matches after a clone on Windows.
 * -text
+
+# Left out of the release archive, and so of its copy on Zenodo.
+/references/Lai_et_al_2011_Eastern_Caribbean_Seismic_Hazard.pdf export-ignore

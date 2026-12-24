@@ -20,7 +20,7 @@ SOURCE = DATA / "source_zones"
 PUBLISHED_TABLE = "722497fd9c028c38825e61b4001f4380a3ab061579df04a77cd46356cd069299"
 RECURRENCE = ("published", "class_edge")
 MODELS = ("A", "A_E", "B", "B_E")
-DEEP_KANNO = {4, 5, 8, 10, 11, 15}  # Lai et al., Appendix B.4
+DEEP_KANNO = {4, 5, 8, 10, 11, 15}  # Lai et al. (2011), Figure B.4
 
 
 @dataclass(frozen=True)
@@ -208,7 +208,7 @@ class Zone:
 
 
 def edge_shift(zone_id):
-    """Half the original fitting class width in magnitude units (Lai et al., §5.3.3)."""
+    """Half the original fitting class width in magnitude units (Lai et al., 2011, §5.3.3)."""
     return 0.125 if zone_id == 1 else 0.25
 
 

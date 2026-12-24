@@ -150,6 +150,17 @@ def test_web_files(run, tmp_path):
         np.testing.assert_allclose(columns, d.fractions.sum(axis=-1), rtol=0.03, atol=3e-5)
     zones = json.loads((web / "zones.json").read_text(encoding="utf8"))
     assert len(zones) == 15 and zones[0]["id"] == "SZ1"
+    slab = zones[10]
+    assert [slab[k] for k in ("id", "set", "h", "a", "b", "mmax")] == [
+        "SZ11",
+        "S",
+        99.5,
+        3.643,
+        0.783,
+        [7.8, 8.3],
+    ]
+    events = json.loads((web / "catalogue.json").read_text(encoding="utf8"))
+    assert len(events) == 1204 and events[0] == [-64.1, 10.7, 10.0, 8.0, 1530, 9, 1]
 
 
 def test_summary_figures(run, tmp_path):

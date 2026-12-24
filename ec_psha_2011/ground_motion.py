@@ -1,4 +1,4 @@
-"""Study reference and site-specific ground motions in ln(g). See the report for GMM-specific conventions."""
+"""Study reference and site-specific ground motions in ln(g). See the technical report for GMM-specific conventions."""
 
 from functools import lru_cache
 
@@ -121,7 +121,7 @@ def motion(name, periods, mag, rjb, depth, rake, model, vs30=None):
 
     gmm = instance(name)
     if name.startswith("Zhao"):
-        # Lai Eq. 5.15 and original total sigma, without the later residual adjustment.
+        # Lai et al. (2011), Eq. 5.15, and original total sigma, without the later residual adjustment.
         for i, t in enumerate(imts):
             c = gmm.COEFFS_ASC[t]
             mu[i] = (

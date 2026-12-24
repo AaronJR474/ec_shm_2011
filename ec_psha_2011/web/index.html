@@ -25,7 +25,7 @@ form{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-
 </style>
 <header><div class="wrap">
 <h1>Eastern Caribbean Seismic Hazard Model</h1>
-<p>Reconstruction of the 2011 model. Enter a location or tap the map to see the results at the nearest grid site.</p>
+<p>Reconstruction of the model in Lai et al. (2011) and Bozzoni et al. (2011). Enter a location or tap the map to see the results at the nearest grid site.</p>
 <form id="f">
 <label>Latitude<input id="lat" type="number" step="any" value="10.650" required></label>
 <label>Longitude<input id="lon" type="number" step="any" value="-61.517" required></label>
@@ -41,9 +41,10 @@ form{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .mapbox{position:relative;isolation:isolate;min-height:640px}#map{position:absolute;inset:0;background:var(--sea);font:inherit}
 .leaflet-container a{color:#0b5c8a}.leaflet-control-layers{color:#14181a;font-size:14px;line-height:1.6}.leaflet-control-layers label{cursor:pointer}.leaflet-control-layers input{width:auto;min-height:0;accent-color:#0d5c75}.leaflet-tooltip{font:14px/1.3 inherit}
-.card,.leaflet-control-layers{color-scheme:light}.card{position:absolute;right:10px;bottom:30px;z-index:1000;width:min(290px,calc(100% - 20px));background:rgba(255,255,255,.94);color:#14181a;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.35}
+.card,.leaflet-control-layers,.leaflet-popup{color-scheme:light}.card{position:absolute;right:10px;bottom:30px;z-index:1000;width:min(290px,calc(100% - 20px));background:rgba(255,255,255,.94);color:#14181a;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.35}
 .card b{display:block;font-weight:600}.card i{display:block;height:12px;margin-top:7px}.tk{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
-.card label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:4px}.card input{padding:0;border:0;background:none;min-height:30px;accent-color:#0d5c75}.card p{display:flex;align-items:center;gap:8px}#zl{margin-top:8px;border-top:1px solid #d5dbde;padding-top:6px}#zl b{margin-bottom:2px}#zl span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}#zl i{width:16px;height:10px;margin:0;border:2px solid}.leaflet-tooltip.zone{background:none;border:0;box-shadow:none;padding:0;font-weight:600;font-size:13px;color:#14181a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.leaflet-tooltip.zone::before{display:none}.card p span{width:20px;height:12px;border:3px solid var(--red);flex:none}
+.card label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:4px}.card input{padding:0;border:0;background:none;min-height:30px;accent-color:#0d5c75}.card p{display:flex;align-items:center;gap:8px}#zl,#ql{margin-top:8px;border-top:1px solid #d5dbde;padding-top:6px}#zl b{margin-bottom:2px}.card small{display:block;font-size:13px;color:#4d585e}#qs{display:flex;align-items:center;gap:12px;margin-top:4px}#qs span{display:flex;align-items:center;gap:4px}#qs svg,#qd svg{display:block}#qd{margin-top:4px;width:100%}
+.leaflet-popup-content-wrapper{border-radius:6px;font:14px/1.35 "Source Sans 3",system-ui,sans-serif;color:#14181a}.leaflet-popup-content{margin:10px 12px 11px}.leaflet-popup-content b{font-weight:600;padding-right:18px}.leaflet-popup-content table{margin:4px 0 6px}.leaflet-popup-content :is(td,th){padding:3px 5px;white-space:nowrap}.leaflet-popup-content :is(td,th):nth-child(2){text-align:left;white-space:normal}.leaflet-popup-content sub{line-height:0}.leaflet-popup-content p{margin:0;font-size:13px;color:#4d585e}.leaflet-popup-content p+b{display:block;margin-top:9px}#zl span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}#zl i{width:16px;height:10px;margin:0;border:2px solid}.leaflet-tooltip.zone{background:none;border:0;box-shadow:none;padding:0;font-weight:600;font-size:13px;color:#14181a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.leaflet-tooltip.zone::before{display:none}.card p span{width:20px;height:12px;border:3px solid var(--red);flex:none}
 .uhs{padding:20px clamp(16px,2.4vw,56px) 18px}.uhs svg{width:100%;display:block;overflow:visible}#chart{height:clamp(300px,34vh,460px)}#strip{height:128px;margin-top:14px}.uhs text{fill:var(--soft);font-size:13px}
 #keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}#keys label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#keys input{width:18px;height:18px;min-height:0}#keys svg{width:28px;height:10px}
 details{margin-top:8px}summary{cursor:pointer;min-height:44px;padding-block:9px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:right;padding:3px 8px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft);line-height:1.2;vertical-align:bottom}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:nowrap}
@@ -51,7 +52,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;padding-block:9px}
 </style>
 <section class="top">
 <div class="mapbox"><div id="map" role="region" aria-label="Hazard map. Click a square to choose that site."></div>
-<div class="card"><b id="lt"></b><i id="lb"></i><div class="tk" id="tk"></div><label>Transparency<input id="op" type="range" min="0" max="100" step="5" value="25"></label><p id="dk"><span></span>Deaggregation available</p><div id="zl" hidden><b>Source zones</b></div><div id="nb" hidden>The basemap images did not load here.</div></div></div>
+<div class="card"><b id="lt"></b><i id="lb"></i><div class="tk" id="tk"></div><label>Transparency<input id="op" type="range" min="0" max="100" step="5" value="25"></label><p id="dk"><span></span>Deaggregation available</p><div id="zl" hidden><b>Source zones</b></div><div id="ql" hidden><b id="qt"></b><div id="qs"></div><svg id="qd" viewBox="0 0 266 30" role="img" aria-label="Depth scale"></svg></div><div id="nb" hidden>The basemap images did not load here.</div></div></div>
 <div class="uhs"><h2 id="where">Loading the grid</h2><p id="note" class="soft" aria-live="polite"></p><div id="keys"></div>
 <svg id="chart" role="img" aria-label="Response spectra"></svg>
 <svg id="strip" role="img" aria-label="True return period of the weighted spectral accelerations"></svg>
@@ -75,7 +76,7 @@ footer{border-top:1px solid var(--line);margin-top:22px;padding-block:18px 40px;
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const imt=t=>t?`SA(${t} s)`:'PGA',col=m=>m[0]=='A'?'var(--a)':'var(--b)',dash=m=>m.endsWith('_E')?'':'5 4';
-let M,S,on,C,ZN,site=-1,U={},D=null,az=-52,busy=0,lm,cells,mark,cell,V,PX,PY,LUT;
+let M,S,on,C,ZN,Q,site=-1,U={},D=null,az=-52,busy=0,lm,cells,mark,cell,V,PX,PY,LUT;
 /* Read part of a file. A host that ignores ranges sends all of it, which is then kept. */
 const whole={};
 async function part(url,a,b){
@@ -109,27 +110,51 @@ const Cells=L.GridLayer.extend({createTile(c){
   for(let i=0;i<M.sites;i++){const x=PX[i]*W-x0,y=PY[i]*W-y0;if(x<-z||y<-z||x>2*z||y>2*z)continue;const s=Math.max(CELL[i]*W,1.2),a=s/2;if(x+a<0||y+a<0||x-a>z||y-a>z)continue;const k=V[i];if(k!=last)g.fillStyle=LUT[last=k];const l=Math.floor((x-a)*q)/q,u=Math.floor((y-a)*q)/q;g.fillRect(l,u,Math.ceil((x+a)*q)/q-l,Math.ceil((y+a)*q)/q-u)}
   return t}});
 let CELL;
+/* earthquakes: depth classes in km and the circle radius in px */
+const QD=[[0,'#effaf4'],[20,'#93d8b8'],[50,'#33a47c'],[100,'#08684c'],[150,'#03241b']],qc=d=>QD.findLast(q=>d>=q[0])[1],qr=m=>2.5*1.47**(m-4.5);
+const SETS={V:'volcanic arc',I:'interface',S:'intraslab',CN:'crustal, normal',CS:'crustal, strike-slip'},MONTH='January February March April May June July August September October November December'.split(' ');
 const ZT=[['Volcanic arc','#6a3d9a',/arc/],['Interface','#0072b2',/^Interface/],['Intraslab','#009e73',/slab/],['Transition','#cc79a7',/^Transition/],['Crustal','#e69f00',/^Crustal/]];
 function mapSetup(){
   const n=M.sites;PX=new Float64Array(n);PY=new Float64Array(n);CELL=new Float64Array(n);for(let i=0;i<n;i++){const la=S[2*i+1]/1e5;PX[i]=(S[2*i]/1e5+180)/360;PY[i]=merc(la);CELL[i]=M.spacing_m/(EQ*Math.cos(la*Math.PI/180))}
   LUT=Array.from({length:256},(_,i)=>{const t=i/255*(M.ramp.length-1),k=Math.min(Math.floor(t),M.ramp.length-2),f=t-k;return`rgb(${M.ramp[k].map((v,c)=>Math.round(v+f*(M.ramp[k+1][c]-v)))})`});$('lb').style.background=`linear-gradient(90deg,${LUT.filter((_,i)=>i%17==0).join()})`;
   lm=L.map('map',{zoomSnap:.5,minZoom:5,maxZoom:17,maxBounds:[[3,-76],[26,-49]],maxBoundsViscosity:.8});lm.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');L.control.scale({imperial:false,position:'bottomleft'}).addTo(lm);
-  for(const[p,z]of[['land',150],['cells',350],['zone',410],['edge',420],['pick',640]])lm.createPane(p).style.zIndex=z;
+  for(const[p,z]of[['land',150],['cells',350],['zone',410],['edge',420],['quake',430],['pick',640]])lm.createPane(p).style.zIndex=z;
   const ring=o=>o.p.map(r=>r.map(q=>[q[1],q[0]]));for(const o of C)L.polygon(ring(o),{pane:'land',renderer:landR??=L.svg({pane:'land'}),stroke:false,fillColor:'#e9d9b4',fillOpacity:1,interactive:false}).addTo(lm);
   const tiles={'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}),'Esri World Imagery':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery &copy; Esri'})};
   for(const t of Object.values(tiles)){t.on('tileerror',()=>$('nb').hidden=false);t.on('tileload',()=>$('nb').hidden=true)}
   tiles.OpenStreetMap.addTo(lm);
-  const kind=z=>ZT.find(t=>t[2].test(z.type)),zr=L.svg({pane:'zone',padding:.5}),zl=L.layerGroup(ZN.map(z=>L.polygon(ring(z),{pane:'zone',renderer:zr,color:kind(z)[1],weight:2,fillOpacity:.07,interactive:false}).bindTooltip(z.id,{permanent:true,direction:'center',className:'zone',pane:'zone'})));
-  $('zl').insertAdjacentHTML('beforeend',ZT.map(t=>`<span><i style="border-color:${t[1]};background:${t[1]}22"></i>${t[0]}</span>`).join(''));zl.on('add remove',e=>$('zl').hidden=e.type=='remove');
-  L.control.layers(tiles,{'Source zones':zl},{collapsed:false,position:'topright'}).addTo(lm);
+  const kind=z=>ZT.find(t=>t[2].test(z.type)),zr=L.svg({pane:'zone',padding:.5}),zl=L.layerGroup(ZN.map(z=>z.line=L.polygon(ring(z),{pane:'zone',renderer:zr,color:kind(z)[1],weight:2,fillOpacity:.07,interactive:false}).bindTooltip(z.id,{permanent:true,direction:'center',className:'zone',pane:'zone'})));
+  $('zl').insertAdjacentHTML('beforeend',ZT.map(t=>`<span><i style="border-color:${t[1]};background:${t[1]}22"></i>${t[0]}</span>`).join(''));zl.on('add remove',e=>{$('zl').hidden=e.type=='remove';lm.closePopup()});$('zl').insertAdjacentHTML('beforeend','<small>Click a zone to see its parameters.</small>');
+  const ql=quakes();L.control.layers(tiles,{'Source zones':zl,'Earthquakes':ql},{collapsed:false,position:'topright'}).addTo(lm);
   cells=new Cells({pane:'cells',opacity:1-$('op').value/100,updateWhenZooming:false}).addTo(lm);
   const r=L.svg({pane:'edge',padding:.5}),E=C.filter(o=>o.d).flatMap(o=>['#fff','#f0142d'].map((c,k)=>L.polygon(ring(o),{pane:'edge',renderer:r,fill:false,color:c,opacity:k?1:.85,interactive:false,k})));E.sort((a,b)=>a.options.k-b.options.k).forEach(e=>e.addTo(lm));
   const scale=()=>{const z=lm.getZoom(),w=z<8?1.6:z<10?2.6:3.6,px=site<0?0:CELL[site]*256*2**z;E.forEach(e=>e.setStyle({weight:e.options.k?w:w+(z<8?1:2.4)}));mark?.setRadius(px>40?5:8);cell?.setStyle({opacity:px>14?1:0})};
   lm.on('zoomend',scale);lm.scaleAll=scale;fit();scale();for(const v of['pointerdown','wheel','keydown'])$('map').addEventListener(v,()=>fresh=false,{passive:true});
-  lm.on('click',e=>{$('lat').value=e.latlng.lat.toFixed(3);$('lon').value=e.latlng.lng.toFixed(3);go()});
-  const tt=L.tooltip({offset:[12,0],direction:'right'});lm.on('mousemove',e=>{if(!V)return;const[i,km]=nearest(e.latlng.lat,e.latlng.lng);if(km*1000>M.spacing_m*.71){lm.closeTooltip(tt);return}tt.setLatLng(e.latlng).setContent(`${(RAW[i]*M.map.scale).toFixed(3)} g`);if(!lm.hasLayer(tt))tt.addTo(lm)});lm.on('mouseout',()=>lm.closeTooltip(tt));
+  lm.on('click',e=>{const seen=describe(e.latlng,lm.hasLayer(zl),lm.hasLayer(ql));if(seen&&nearest(e.latlng.lat,e.latlng.lng)[1]>5)return;$('lat').value=e.latlng.lat.toFixed(3);$('lon').value=e.latlng.lng.toFixed(3);go()});
+  const tt=L.tooltip({offset:[12,0],direction:'right'});lm.on('mousemove',e=>{const q=lm.hasLayer(ql)&&quakeAt(e.latlng);if(q){tt.setLatLng(e.latlng).setContent(quakeText(q));if(!lm.hasLayer(tt))tt.addTo(lm);return}if(!V)return;const[i,km]=nearest(e.latlng.lat,e.latlng.lng);if(km*1000>M.spacing_m*.71){lm.closeTooltip(tt);return}tt.setLatLng(e.latlng).setContent(`${(RAW[i]*M.map.scale).toFixed(3)} g`);if(!lm.hasLayer(tt))tt.addTo(lm)});lm.on('mouseout',()=>lm.closeTooltip(tt));
 }
 let landR,RAW;
+/* the catalogue, with the largest events below the smaller ones */
+function quakes(){
+  Q.sort((a,b)=>b[3]-a[3]);const r=L.canvas({pane:'quake',padding:.3}),years=Q.map(q=>q[4]),edge=q=>q[2]<50?'#063a2b':'#fff';lm.getPane('quake').style.pointerEvents='none';
+  const layer=L.layerGroup(Q.map(q=>L.circleMarker([q[1],q[0]],{pane:'quake',renderer:r,radius:qr(q[3]),color:edge(q),weight:1,fillColor:qc(q[2]),fillOpacity:.95,interactive:false})));
+  $('qt').textContent=`Earthquakes, ${Math.min(...years)}–${Math.max(...years)}`;
+  $('qs').innerHTML='Mw'+[5,6,7,8].map(m=>{const a=qr(m)+1;return`<span><svg width="${2*a}" height="${2*a}"><circle cx="${a}" cy="${a}" r="${a-1}" fill="${QD[1][1]}" stroke="#063a2b"/></svg>${m}</span>`}).join('');
+  $('qd').innerHTML=QD.map((q,i)=>`<rect x="${76+i*36}" y=".5" width="36" height="11" fill="${q[1]}" stroke="#063a2b" stroke-width=".5"/><text x="${76+i*36}" y="27" text-anchor="middle">${q[0]}</text>`).join('')+`<text x="0" y="11">Depth (km)</text><text x="256" y="27" text-anchor="middle">${Math.max(...Q.map(q=>q[2]))}</text>`;
+  return layer.on('add remove',e=>{$('ql').hidden=e.type=='remove';lm.closePopup()});
+}
+function quakeAt(p){const W=256*2**lm.getZoom(),x=(p.lng+180)/360*W,y=merc(p.lat)*W;return Q.findLast(q=>Math.hypot((q[0]+180)/360*W-x,merc(q[1])*W-y)<=qr(q[3])+1.5)}
+const quakeText=q=>`Mw ${q[3].toFixed(1)}, ${q[6]} ${MONTH[q[5]-1]} ${q[4]}, ${+q[2].toFixed(1)} km deep`;
+/* popup with the zones and the earthquake under a click */
+const inside=(z,p)=>z.p.some(r=>r.reduce((c,[x,y],i)=>{const[u,v]=r[(i||r.length)-1];return y>p.lat!=v>p.lat&&p.lng<(u-x)*(p.lat-y)/(v-y)+x?!c:c},false));
+function describe(p,zones,events){
+  const Z=zones?ZN.filter(z=>inside(z,p)):[],q=events&&quakeAt(p);ZN.forEach(z=>z.line.setStyle(Z.includes(z)?{weight:4,fillOpacity:.2}:{weight:2,fillOpacity:.07}));if(!Z.length&&!q){lm.closePopup();return false}
+  const row=z=>`<tr><td>${z.id}</td><td>${z.name}</td><td>${z.set}</td><td>${z.h.toFixed(1)}</td><td>${z.a.toFixed(3)}</td><td>${z.b.toFixed(3)}</td><td>${z.mmax.map(m=>m.toFixed(1)).join(' / ')}</td></tr>`,sets=[...new Set(Z.map(z=>z.set))];
+  const table=Z.length?`<b>Source zone${Z.length>1?'s':''} at this point</b><table><tr><th>SZ</th><th>Source</th><th>Set</th><th><i>h</i> (km)</th><th><i>a</i></th><th><i>b</i></th><th><i>M</i><sub>max</sub></th></tr>${Z.map(row).join('')}</table><p>Annual rate: log₁₀ <i>N</i>(≥ <i>M</i>) = <i>a</i> − <i>bM</i>. <i>h</i> is the hypocentral depth.<br>Ground-motion set: ${sets.map(s=>`${s} ${SETS[s]}`).join('; ')}.</p>`:'';
+  /* pan the map so that the popup clears the layer box and the legend */
+  const size=lm.getSize(),card=document.querySelector('.card'),wide=innerWidth>820,low=lm.latLngToContainerPoint(p).y>size.y-card.offsetHeight-40;
+  L.popup({maxWidth:Math.min(430,size.x-40),autoPanPaddingTopLeft:[wide?50:10,wide?10:145],autoPanPaddingBottomRight:[wide?low?310:175:10,10]}).setLatLng(p).setContent((q?`<b>Earthquake</b><p>${quakeText(q)}</p>`:'')+table).openOn(lm);return true;
+}
 function fit(){const p=M.places.find(p=>p.name==$('place').value),[a,b,c,d]=p?p.box:[-62.95,10.05,-59.45,18.6];lm.fitBounds([[b,a],[d,c]],p?{paddingTopLeft:[24,24],paddingBottomRight:[24,innerWidth>820?150:24]}:{padding:[4,4]})}
 let colouring=0,fresh=true;
 async function colour(){
@@ -203,7 +228,7 @@ async function go(move){
     pick(move);chart();panels();if(fresh)requestAnimationFrame(()=>{lm.invalidateSize({pan:false});fit()})}catch(x){$('note').textContent=`Could not load this site (${x.message}).`}
 }
 async function boot(){
-  try{const r=await fetch('index.json');if(!r.ok)throw Error(`index.json: ${r.status}`);M=await r.json();[C,ZN]=await Promise.all(['coast.json','zones.json'].map(async u=>{const q=await fetch(u);if(!q.ok)throw Error(`${u}: ${q.status}`);return q.json()}));S=new Int32Array(await part('sites.bin',0,M.sites*8))}catch(x){$('where').textContent='The grid did not load';$('note').textContent=x.message;return}
+  try{const r=await fetch('index.json');if(!r.ok)throw Error(`index.json: ${r.status}`);M=await r.json();[C,ZN,Q]=await Promise.all(['coast.json','zones.json','catalogue.json'].map(async u=>{const q=await fetch(u);if(!q.ok)throw Error(`${u}: ${q.status}`);return q.json()}));S=new Int32Array(await part('sites.bin',0,M.sites*8))}catch(x){$('where').textContent='The grid did not load';$('note').textContent=x.message;return}
   on=Object.fromEntries(M.models.map(m=>[m,true]));$('place').insertAdjacentHTML('beforeend',M.places.map(p=>`<option>${esc(p.name)}</option>`).join(''));
   $('rp').innerHTML=M.returns.map((r,i)=>`<option value="${i}">${num(r)} years</option>`).join('');$('rp').value=M.returns.indexOf(2475);$('mt').innerHTML=M.periods.map((t,i)=>`<option value="${i}">${imt(t)}</option>`).join('');$('mt').value=M.periods.indexOf(.2);$('mm').innerHTML=M.models.map(m=>`<option>${m}</option>`).join('');$('mm').value='B_E';$('target').innerHTML=M.targets.map((t,i)=>`<option value="${i}">${imt(t.period)}, ${num(t.ret)} years</option>`).join('');$('target').value=Math.max(0,M.targets.findIndex(t=>t.period==.2&&t.ret==2475));
   $('keys').innerHTML=M.models.map(m=>`<label><input type="checkbox" id="k${m}" checked><svg viewBox="0 0 28 10"><line x2="28" y1="5" y2="5" stroke="${col(m)}" stroke-width="2.5" stroke-dasharray="${dash(m)}"/></svg>${m}</label>`).join('');$('foot').textContent=M.note;$('tl').hidden=$('dk').hidden=!M.targets.length;document.querySelector('.de').hidden=!M.targets.length;

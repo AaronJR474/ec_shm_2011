@@ -5,6 +5,7 @@
 - The four default hazard calculations are unchanged. Published zone coefficients remain the reference for reproducing the 2010 and 2011 comparisons.
 - `calculate`, `run_grid` and the command line accept the class-edge sensitivity. The choice follows the result into deaggregation and the output files. Changes to the source parameter table also mark a run as modified.
 - The [technical report](docs/EC_SHM_2011_report.pdf) and [supplement](docs/ec_shm_2011_scientific_validation.pdf) document the class centres, the SZ2 curve, post-2009 counts and the effect of changing Kanno’s site term. The [validation files](validation/recurrence/README.md) include the data, scripts and numerical comparisons.
+- The technical report opens with an executive summary. Both documents distinguish the 2011 report, Lai et al. (2011), from the 2011 paper, Bozzoni et al. (2011).
 
 ## Regional calculation
 
@@ -13,7 +14,7 @@
 - Curves and spectra use sums shared by every site. Deaggregation evaluates all models and targets in one pass over the sources. See the [comparison](tests/test_regional_tables.py) and the [pilot checks](validation/results/regional_pilot.csv).
 - `run_grid` no longer takes `solver`, `packed`, `full_curves`, `batches` or `batch_size`. Regional folders from earlier versions cannot be continued. Start a new folder.
 - `export_region` writes the spectra and curves of the region or of chosen islands. Deaggregation is stored in one file for each island, model and target.
-- `export_web` writes a static lookup page with a hazard map, spectra, deaggregation and source zones. A [workflow](.github/workflows/pages.yml) publishes it on GitHub Pages.
+- `export_web` writes a static lookup page with a hazard map, spectra, deaggregation, source zones with their parameters and the earthquake catalogue. A [workflow](.github/workflows/pages.yml) publishes it on GitHub Pages.
 - Every public function describes its inputs and results and has an example.
 - Files saved by version 0.5 can no longer be read. Calculate them again. The `combined_rate_variance` property has been removed. Use `propagated_rate_variance`.
 

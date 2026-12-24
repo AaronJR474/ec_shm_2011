@@ -1,0 +1,89 @@
+cff-version: 1.2.0
+message: If you use this software or its results, please cite it as below, together with the original studies for the model data.
+type: software
+title: Eastern Caribbean Seismic Hazard Model (2011)
+version: 0.6.1
+date-released: "2026-12-24"
+license: GPL-3.0-only
+authors:
+  - given-names: Aaron
+    family-names: Rampersad
+repository-code: https://github.com/AaronJR474/ec_shm_2011
+url: https://aaronjr474.github.io/ec_shm_2011/
+abstract: >-
+  For Trinidad, the reported 2,475-year spectral acceleration at 0.2s increased from 0.64–1.21g
+  (Shepherd and Lynch, 2003) to 1.30–1.90g (Bozzoni et al., 2011). To examine this increase we
+  reconstructed the area-source model in EUCENTRE (2010) and the hybrid model in the research report
+  of Lai et al. (2011), which is also described in the journal paper of Bozzoni et al. (2011). The
+  original calculation files were unavailable.
+
+  The Python package calculates hazard curves, uniform hazard spectra and deaggregation by magnitude,
+  distance, ground-motion residual and source, at single sites or over whole islands. Models A and A_E
+  use 15 area sources. Models B and B_E give these a weight of 0.65 and add two smoothed-seismicity
+  branches based on Woo (1996), with weights of 0.15 and 0.20. The suffix E denotes an experimental
+  reconstruction. A_E is within 0.01g of EUCENTRE (2010) for 183 of 211 readings and B_E is within
+  0.01g of Lai et al. (2011) for 179 of 207.
+
+  The closest match to the published hybrid spectra comes from averaging the accelerations of the three
+  branches. On the mean hazard curve the resulting value can have a much shorter return period. For
+  0.2s at Port of Spain it is 1,715 years in place of 2,475. The package gives this value and the
+  uniform hazard spectrum at the stated return period. The technical report and its electronic
+  supplement also examine the recurrence rates, the earthquake catalogue and what “rock” means for the
+  mapped values.
+
+  The archive includes both documents, two notebooks, the validation data and the files of an
+  interactive lookup page with results at 56,432 sites on a 450m grid. The reconstruction is intended
+  for research. The regional hazard has yet to be independently validated and the results have not been
+  established as suitable for design.
+keywords:
+  - probabilistic seismic hazard analysis
+  - deaggregation
+  - uniform hazard spectrum
+  - Eastern Caribbean
+  - Trinidad and Tobago
+  - earthquake engineering
+  - OpenQuake
+references:
+  - type: report
+    title: Assessment and Mitigation of Seismic Risk in the Eastern Caribbean Region
+    authors:
+      - name: EUCENTRE
+    year: 2010
+    institution:
+      name: European Centre for Training and Research in Earthquake Engineering, Pavia, Italy
+  - type: report
+    title: Probabilistic Seismic Hazard Assessment in the Eastern Caribbean Islands
+    authors:
+      - {family-names: Lai, given-names: C. G.}
+      - {family-names: Bozzoni, given-names: F.}
+      - {family-names: Zuccolo, given-names: E.}
+      - {family-names: Corigliano, given-names: M.}
+      - {family-names: Scandella, given-names: L.}
+      - {family-names: Salazar, given-names: W.}
+      - {family-names: Robertson, given-names: R.}
+      - {family-names: Latchman, given-names: J.}
+      - {family-names: Lynch, given-names: L.}
+    year: 2011
+    number: EUCENTRE Research Report 2012/01
+    isbn: 978-88-6198-069-3
+    publisher:
+      name: IUSS Press
+  - type: article
+    title: Probabilistic seismic hazard assessment at the Eastern Caribbean Islands
+    authors:
+      - {family-names: Bozzoni, given-names: F.}
+      - {family-names: Corigliano, given-names: M.}
+      - {family-names: Lai, given-names: C. G.}
+      - {family-names: Salazar, given-names: W.}
+      - {family-names: Scandella, given-names: L.}
+      - {family-names: Zuccolo, given-names: E.}
+      - {family-names: Latchman, given-names: J.}
+      - {family-names: Lynch, given-names: L.}
+      - {family-names: Robertson, given-names: R.}
+    year: 2011
+    journal: Bulletin of the Seismological Society of America
+    volume: 101
+    issue: 5
+    start: 2499
+    end: 2521
+    doi: 10.1785/0120100208

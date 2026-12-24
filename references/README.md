@@ -1,6 +1,6 @@
 # References
 
-The two Eastern Caribbean reports describe successive stages of the hazard assessment. The Trinidad study sets out the earlier estimates and the motivation for deaggregating the hazard. The [technical report](../docs/EC_SHM_2011_report.pdf) explains how we used these sources in the reconstruction.
+EUCENTRE (2010) and Lai et al. (2011) are reports on successive stages of the hazard assessment. Bozzoni et al. (2011) is the journal paper on the 2011 study. The Trinidad study sets out the earlier estimates and the motivation for deaggregating the hazard. The [technical report](../docs/EC_SHM_2011_report.pdf) explains how we used these sources in the reconstruction.
 
 ## Reports and Special Investigative Project
 
@@ -28,4 +28,4 @@ ASCE/SEI (2006). *Minimum Design Loads for Buildings and Other Structures*, ASCE
 
 ## Reuse
 
-The publications and maps retain their own terms. The copyright notice on page 2 of the Lai et al. report requires prior written permission from the rights holder and publisher for reproduction or transmission. See [licence and attribution](../README.md#licence-and-attribution) for the scope of the project licence.
+The publications and maps retain their own terms. The copyright notice on page 2 of Lai et al. (2011) requires prior written permission from the rights holder and publisher for reproduction or transmission. This report is in the GitHub repository and is left out of the archived release. See [licence and attribution](../README.md#licence-and-attribution) for the scope of the project licence.

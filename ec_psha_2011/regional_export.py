@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from . import __version__
-from .models import DATA, MODELS, zone_table
+from .models import DATA, MODELS, catalogue, zone_table
 from .regional import (
     FIELDS,
     SCHEMA,
@@ -295,9 +295,29 @@ def _shapes(coast, islands):
     return result
 
 
-def _zones():
-    """Source zones with the tectonic type and depth range of the zone table."""
-    table = zone_table().set_index("zone")
+# Short names of zones 1 to 15, as in Table 3 of the technical report.
+ZONE_NAMES = (
+    "Volcanic island arc",
+    "Northern interface",
+    "Southern interface",
+    "Northern intraslab",
+    "Southern intraslab",
+    "Puerto Rico trench",
+    "Puerto Rico–Virgin Is.",
+    "Puerto Rico slab",
+    "Northern transition",
+    "Tobago–Trinidad",
+    "Paria detached slab",
+    "Trinidad faults",
+    "Eastern El Pilar",
+    "Western El Pilar",
+    "Orinoco margin",
+)
+
+
+def _zones(zone_rates):
+    """Outlines of the source zones with the parameters in Table 3 of the technical report."""
+    table = zone_table(zone_rates=zone_rates).set_index("zone")
     data = json.loads((DATA / "source_zones/source_zones.geojson").read_text(encoding="utf-8"))
     result = []
     for feature in data["features"]:
@@ -307,13 +327,23 @@ def _zones():
         result.append(
             {
                 "id": f"SZ{zone}",
-                "name": row["name"],
+                "name": ZONE_NAMES[zone - 1],
                 "type": row.tectonic_type,
-                "depth": f"{row.top_km:g}–{row.bottom_km:g} km",
+                "set": row.gmpe_set,
+                "h": row.hypocentre_depth_km,
+                "a": round(row.a_value, 4),
+                "b": row.b_value,
+                "mmax": [row.mmax_1, row.mmax_2],
                 "p": [[[round(x, 3), round(y, 3)] for x, y, *_ in ring[0]] for ring in rings],
             }
         )
     return result
+
+
+def _earthquakes():
+    """The full catalogue as longitude, latitude, depth, magnitude, year, month and day."""
+    columns = ["lon", "lat", "dep", "mw", "yr", "mo", "dy"]
+    return catalogue()[columns].astype(object).to_numpy().tolist()
 
 
 PAGE = (
@@ -324,6 +354,7 @@ PAGE = (
     "sites.bin",
     "coast.json",
     "zones.json",
+    "catalogue.json",
     "index.json",
     "index.html",
 )
@@ -499,8 +530,10 @@ def export_web(output, sites, coast, folder, *, progress=None):
     (stage / "index.json").write_text(text, encoding="utf8")
     shapes = json.dumps(_shapes(coast, stored), separators=(",", ":"))
     (stage / "coast.json").write_text(shapes, encoding="utf8")
-    zones = json.dumps(_zones(), separators=(",", ":"), ensure_ascii=False)
+    zones = json.dumps(_zones(spec["zone_rates"]), separators=(",", ":"), ensure_ascii=False)
     (stage / "zones.json").write_text(zones, encoding="utf8")
+    events = json.dumps(_earthquakes(), separators=(",", ":"))
+    (stage / "catalogue.json").write_text(events, encoding="utf8")
     size = _install(stage, folder) / 1e6
     tell("index.json")
     return {

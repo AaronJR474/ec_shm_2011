@@ -1,6 +1,6 @@
 # Eastern Caribbean seismic hazard maps
 
-The [UWI Seismic Research Centre](https://uwiseismic.com/downloads/seismic-hazard-map/) provides the regional and island maps for the 2011 assessment. Select a return period in Table 1 to open the corresponding image. Accelerations are in g.
+The [UWI Seismic Research Centre](https://uwiseismic.com/downloads/seismic-hazard-map/) provides the regional and island maps for the 2011 study (Lai et al., 2011; Bozzoni et al., 2011). Select a return period in Table 1 to open the corresponding image. Accelerations are in g.
 
 **Table 1. Peak ground acceleration and 5%-damped spectral acceleration on rock**
 
@@ -21,6 +21,6 @@ The [UWI Seismic Research Centre](https://uwiseismic.com/downloads/seismic-hazar
 
 The supplied set contains 47 maps. The dash marks the missing 475-year SA(0.2 s) map for Dominica. We left this comparison out of the island readings.
 
-The [validation data](../../validation/evidence/map_classes.csv) record the colour intervals read from the maps. These intervals give an approximate check on the calculated accelerations. The hand-digitised Trinidad contours are excluded from the scores. See [Section 9.2 of the technical report](../../docs/EC_SHM_2011_report.pdf) for the comparison.
+The [validation data](../../validation/evidence/map_classes.csv) record the colour intervals read from the maps. These intervals give an approximate check on the calculated accelerations. The hand-digitised Trinidad contours are excluded from the scores. See [Section 10.2 of the technical report](../../docs/EC_SHM_2011_report.pdf) for the comparison.
 
 The maps retain the terms of their original source. See the [reference notes](../../references/) and [licence and attribution](../../README.md#licence-and-attribution).

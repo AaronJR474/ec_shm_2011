@@ -51,7 +51,7 @@ def assign(c):
 
 
 def select(allmags=True, md=16.14):
-    """Lai §§3.1.4–5, using the preferred Mw when available.
+    """Lai et al. (2011), §§3.1.4–3.1.5, using the preferred Mw when available.
 
     Use the median when several secondary Mw estimates exist. No Ms occurred.
     The two MD intercepts bracket the unspecified equation selection.

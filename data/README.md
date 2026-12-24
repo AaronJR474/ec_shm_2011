@@ -6,8 +6,8 @@ The [runtime inputs](../ec_psha_2011/data/) ship with the Python package. This d
 
 | Files | Description |
 |---|---|
-| [Original catalogue](2010_Earthquake_Catalogue_Eastern_Caribbean.csv) | Transcription of Lai et al. (2011), Appendix A, supplied in Latin-1. Data end in June 2009. The [UTF-8 calculation file](../ec_psha_2011/data/catalogue/ec_catalogue_1530_2009.csv) retains the 1,204 entries. A leading asterisk identifies an IPGH entry. Six flagged depths retain the corrections indicated in the report. |
-| [Original zones](EUCENTRE_EASTERCARIBBEAN_SZ_WGS84.shp) | Supplied digitisation in WGS84. The [model polygons](../ec_psha_2011/data/source_zones/source_zones.geojson) combine SZ10A and SZ10B. Boundaries are approximate. |
+| [Original catalogue](2010_Earthquake_Catalogue_Eastern_Caribbean.csv) | Transcription of Lai et al. (2011), Appendix A, supplied in Latin-1. Data end in June 2009. The [UTF-8 calculation file](../ec_psha_2011/data/catalogue/ec_catalogue_1530_2009.csv) retains the 1,204 entries. A leading asterisk identifies an IPGH entry. Six flagged depths retain the corrections indicated in Lai et al. (2011). |
+| [Original zones](EUCENTRE_EASTERCARIBBEAN_SZ_WGS84.shp) | Supplied digitisation in WGS84 of Figures 4.14 and 4.15 in Lai et al. (2011). The [model polygons](../ec_psha_2011/data/source_zones/source_zones.geojson) combine SZ10A and SZ10B. Boundaries are approximate. |
 | [Zone table](../ec_psha_2011/data/source_zones/zone_parameters.csv) | Depth and rake in km and degrees, whole-zone Gutenberg–Richter a and positive b, maximum magnitudes and [ground-motion groups](../ec_psha_2011/data/source_zones/gmpe_sets.xml). Top and bottom are indicative layer bounds. |
 | [Kanno shallow](../ec_psha_2011/data/kanno_shallow.csv) and [deep](../ec_psha_2011/data/kanno_deep.csv) | Kanno et al. (2006), Tables 3–4. Period zero gives PGA. Sigma uses base-10 logs. The deep equation uses d = 0. |
 | [Trinidad contours](TRINIDAD_RP2475_PGA_SA0P2_SA1_CONTOURS.shp) | Approximate polylines from the 2,475-year PNGs. VALUE is acceleration in g, TR is in years and NAME identifies PGA, coded as T = 0.01. Excluded from the calibration scores. |
@@ -19,9 +19,9 @@ The [runtime inputs](../ec_psha_2011/data/) ship with the Python package. This d
 
 ## Which catalogue is used?
 
-Both Woo branches start from the full 1,204-event Appendix A catalogue, including foreshocks and aftershocks (Lai et al., 2011, p. 68). B_E screens pre-completeness events when computing the observed rates. The bandwidth and depth calculations retain those events. Both B and B_E include the bounded Gutenberg–Richter background.
+Both Woo branches start from the full 1,204-event catalogue in Appendix A of Lai et al. (2011), including foreshocks and aftershocks (p. 68). B_E screens pre-completeness events when computing the observed rates. The bandwidth and depth calculations retain those events. Both B and B_E include the bounded Gutenberg–Richter background.
 
-The [770-event catalogue](ec_catalogue_1530_2009_declustered.csv) and [event decisions](event_decisions.csv) document our reconstruction of the area-source selection. The windows flagged 437 events. We reinstated entries 37, 45 and 48 following the manual review in Table 5.2. We did not automatically restore every event above magnitude 6. The surviving event list is inferred. The original selection files were unavailable. The area models use the reported recurrence parameters directly. See the [electronic supplement](../docs/ec_shm_2011_scientific_validation.pdf), Sections 1 and 4.
+The [770-event catalogue](ec_catalogue_1530_2009_declustered.csv) and [event decisions](event_decisions.csv) document our reconstruction of the area-source selection. The windows flagged 437 events. We reinstated entries 37, 45 and 48 following the manual review in Lai et al. (2011, Table 5.2). We did not automatically restore every event above magnitude 6. The surviving event list is inferred. The original selection files were unavailable. The area models use the reported recurrence parameters directly. See the [electronic supplement](../docs/ec_shm_2011_scientific_validation.pdf), Sections 1 and 4.
 
 ## How the grid was made
 

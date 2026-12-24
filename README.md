@@ -2,9 +2,9 @@
 
 **[Interactive lookup page](https://aaronjr474.github.io/ec_shm_2011/)** · [Technical report](docs/EC_SHM_2011_report.pdf) · [Electronic supplement](docs/ec_shm_2011_scientific_validation.pdf) · [Site notebook](examples/examples.ipynb) · [Regional notebook](examples/ec_psha_deagg_full.ipynb) · [Model inputs](data/README.md) · [Validation](validation/README.md)
 
-In Trinidad, Shepherd and Lynch (2003) reported a range of 0.64–1.21g for the 2,475-year spectral acceleration at 0.2s. Bozzoni et al. (2011, Table 9) reported 1.30–1.90g for the same period and probability of exceedance. How much of this increase can we explain from the information available to us?
+In Trinidad, Shepherd and Lynch (2003) reported a range of 0.64–1.21g for the 2,475-year spectral acceleration at 0.2s. Bozzoni et al. (2011, Table 9) reported 1.30–1.90g for the same period and probability of exceedance, alongside the earlier range. How much of this increase can we explain from the information available to us?
 
-This project reconstructs the area-source model of EUCENTRE (2010) and the hybrid model of Lai et al. (2011). It calculates horizontal hazard curves, 5%-damped uniform hazard spectra (UHS) and the contributions from individual sources, magnitudes, distances and ground-motion residuals. We started with the area sources to establish how much of the hazard was already present before including the catalogue-based calculation.
+This project reconstructs the area-source model of EUCENTRE (2010) and the hybrid model of Lai et al. (2011). Lai et al. (2011) is the full report on the 2011 study and Bozzoni et al. (2011) is the journal paper. We cite the one from which each value, table or figure was taken. The project calculates horizontal hazard curves, 5%-damped uniform hazard spectra (UHS) and the contributions from individual sources, magnitudes, distances and ground-motion residuals. We started with the area sources to establish how much of the hazard was already present before including the catalogue-based calculation.
 
 With this repository you can
 
@@ -18,7 +18,7 @@ With this repository you can
 
 **Figure 1. The interactive lookup page.** The map shows SA(0.2s) at 2,475 years for model B_E. The spectra beside it belong to the site marked in red. Basemap and coastline © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
-The [technical report](docs/EC_SHM_2011_report.pdf) explains how we reconstructed and tested the models. The [electronic supplement](docs/ec_shm_2011_scientific_validation.pdf) examines the earthquake catalogue, what constitutes a UHS and why a mapped value described as rock may already reflect site amplification. **These are research calculations.** We tested how closely we could reproduce the published results. The regional hazard has yet to be independently validated. Read Sections 4.3, 5.4 and 8 of the report before interpreting a site spectrum.
+The [technical report](docs/EC_SHM_2011_report.pdf) explains how we reconstructed and tested the models. The [electronic supplement](docs/ec_shm_2011_scientific_validation.pdf) examines the earthquake catalogue, what constitutes a UHS and why a mapped value described as rock may already reflect site amplification. **These are research calculations.** We tested how closely we could reproduce the published results. The regional hazard has yet to be independently validated. Read Sections 5.3, 6.4 and 9 of the technical report before interpreting a site spectrum.
 
 ## Choose a model
 
@@ -31,7 +31,7 @@ The [technical report](docs/EC_SHM_2011_report.pdf) explains how we reconstructe
 | [B](ec_psha_2011/models/model_B.xml) | A | Nearest-event depth fallback, all event years |
 | [B_E](ec_psha_2011/models/model_B_E.xml) | A_E | Regional inverse-distance depth fallback, completeness screen on observed event rates |
 
-Each area source has two upper magnitudes and five ground-motion branches. The hybrids use 65% area sources and two catalogue-based branches that follow Woo (1996), with 15% on the Kanno and 20% on the Zhao equations. Both include background seismicity. **E** denotes the experimental reconstruction. The screen in B_E leaves the bandwidth, depth donors, local maximum magnitude and background fit unchanged. Both hybrids start with all 1,204 events. The [770-event reconstruction](data/ec_catalogue_1530_2009_declustered.csv) documents the area-source catalogue. The area rates come directly from the published recurrence parameters.
+Each area source has two upper magnitudes and five ground-motion branches. The hybrids use 65% area sources and two catalogue-based branches that follow Woo (1996), with 15% on the equations of Kanno et al. (2006) and 20% on those of Zhao et al. (2006). Both include background seismicity. **E** denotes the experimental reconstruction. The screen in B_E leaves the bandwidth, depth donors, local maximum magnitude and background fit unchanged. Both hybrids start with all 1,204 events. The [770-event reconstruction](data/ec_catalogue_1530_2009_declustered.csv) documents the area-source catalogue. The area rates come directly from the published recurrence parameters.
 
 The [model files](ec_psha_2011/models/) control the active zone IDs, SZ1 geometry, Kanno coefficients, final weights and Woo choices. They use the [zone parameters](ec_psha_2011/data/source_zones/zone_parameters.csv), [polygons](ec_psha_2011/data/source_zones/source_zones.geojson), [ground-motion model (GMM) weights](ec_psha_2011/data/source_zones/gmpe_sets.xml) and [catalogue](ec_psha_2011/data/catalogue/ec_catalogue_1530_2009.csv). The XML schema is specific to this package. See [all 150 paths](validation/results/branches.csv) and the [Gutenberg–Richter table](validation/results/zones.csv). For a sensitivity study, copy a model XML and pass its path as `model`. A change in a numerical model setting or an active zone sets `modified=True`. The velocity is recorded separately.
 
@@ -296,7 +296,9 @@ with h5py.File("results/barbados/UHS/UHS_B_E_barbados.h5") as f:
 
 The [lookup page](https://aaronjr474.github.io/ec_shm_2011/) gives the results of the 450m run in a browser. Enter a latitude and longitude or tap the map. The page shows the nearest grid site and its distance from your location.
 
-- The map covers PGA and SA at 22 periods for four return periods and four models. For B and B_E choose between the mean-rate UHS and the weighted acceleration of the 2011 study. You can also show the source zones.
+- The map covers PGA and SA at 22 periods for four return periods and four models. For B and B_E choose between the mean-rate UHS and the weighted acceleration of the 2011 study.
+- Tick **Source zones** and click a zone to see its identifier, hypocentral depth, a and b values and maximum magnitudes, as in Table 3 of the technical report. Where zones overlap, the page lists each one.
+- Tick **Earthquakes** to show the 1,204 events of the catalogue. The size of a circle gives the magnitude and its colour the depth. Point to or click an event for its date.
 - The spectra show all four models at the site, with the true return period of the 2011 weighted acceleration below.
 - The deaggregation is available inside the red outline, for PGA, SA(0.2s) and SA(1s) at 95, 475, 975 and 2,475 years.
 
@@ -308,7 +310,7 @@ All results on the page use the default site condition of the 2011 study. The pa
 
 ![Area-only spectra at Dominica, Barbados and Port of Spain](figures/01_model_A.png)
 
-**Figure 9. Model A and the 2010 area-only spectra.** Circles give the readings from EUCENTRE Figures 5.26, 5.28 and 5.30. The two curves correspond to 475 and 2,475 years. The acceleration axis is logarithmic. Periods use square-root spacing, with PGA at zero.
+**Figure 9. Model A and the 2010 area-only spectra.** Circles give the readings from EUCENTRE (2010), Figures 5.26, 5.28 and 5.30. The two curves correspond to 475 and 2,475 years. The acceleration axis is logarithmic. Periods use square-root spacing, with PGA at zero.
 
 **Table 5. Comparison with the published spectra.** A and A_E are area-only under both benchmarks. The 2011 comparison for these two models shows how much of the discrepancy is present before we introduce the Woo branches.
 
@@ -327,7 +329,7 @@ The maximum B_E difference is 0.01874g for weighted SA and 0.28918g for the mean
 
 ![Comparison of four models and the two published benchmarks](figures/05_validation_2475.png)
 
-**Figure 10. Study reference spectra at 2,475 years.** The area models are compared with the 2010 report in the upper row and the hybrids with the 2011 report in the lower row.
+**Figure 10. Study reference spectra at 2,475 years.** The area models are compared with EUCENTRE (2010) in the upper row and the hybrids with Lai et al. (2011) in the lower row.
 
 ![Hybrid spectra and branch rates at the published accelerations](figures/09_hybrid_rates.png)
 
@@ -353,7 +355,7 @@ The [technical report](docs/EC_SHM_2011_report.pdf) has the full list. These are
 
 - Bozzoni, F. et al. (2011). [Probabilistic seismic hazard assessment at the Eastern Caribbean Islands](https://doi.org/10.1785/0120100208). *Bulletin of the Seismological Society of America*, 101(5), 2499–2521.
 - EUCENTRE (2010). *Assessment and Mitigation of Seismic Risk in the Eastern Caribbean Region.* Pavia, Italy. [File](references/EUCENTRE_2010_Eastern_Caribbean_Seismic_Risk.pdf).
-- Kanno, T. et al. (2006). [A new attenuation relation for strong motion in Japan based on recorded data](https://doi.org/10.1785/0120050138). *Bulletin of the Seismological Society of America*, 96(3), 879–897.
+- Kanno, T. et al. (2006). [A new attenuation relation for strong ground motion in Japan based on recorded data](https://doi.org/10.1785/0120050138). *Bulletin of the Seismological Society of America*, 96(3), 879–897.
 - Lai, C. G. et al. (2011). *Probabilistic Seismic Hazard Assessment in the Eastern Caribbean Islands.* EUCENTRE Research Report 2012/01, IUSS Press, Pavia, Italy. [File](references/Lai_et_al_2011_Eastern_Caribbean_Seismic_Hazard.pdf).
 - Rampersad, A. (2016). *Deaggregation of Seismic Hazard in Trinidad.* Special Investigative Project, The University of the West Indies, St Augustine, Trinidad and Tobago. [File](references/Rampersad_2016_Deaggregation_of_Seismic_Hazard_in_Trinidad.pdf).
 - Shepherd, J. B. and L. L. Lynch (2003). *Seismic hazard assessment and microzonation of Trinidad and Tobago.* Final report to the National Emergency Management Agency. Seismic Research Unit, The University of the West Indies.
@@ -379,7 +381,7 @@ Please credit Aaron Rampersad and the EC SHM 2011 contributors, state the versio
 
 The material below belongs to others and keeps its own terms.
 
-- **Reports, articles and maps.** The EUCENTRE (2010) and Lai et al. (2011) reports, the journal articles and the UWI Seismic Research Centre maps. The Lai et al. report is © IUSS Press 2012. Check the terms of each document before you redistribute it. The catalogue, source-zone polygons and coefficient tables were transcribed or digitised from these publications. See the [data notes](data/README.md) for the origin of each file.
+- **Reports, articles and maps.** The EUCENTRE (2010) and Lai et al. (2011) reports, the journal articles and the UWI Seismic Research Centre maps. Lai et al. (2011) is © IUSS Press 2012. Check the terms of each document before you redistribute it. The catalogue, source-zone polygons and coefficient tables were transcribed or digitised from these publications. See the [data notes](data/README.md) for the origin of each file.
 - **Coastline.** The [coastline](data/ec_coastlines.shp) and the simplified copy on the lookup page are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [data notes](data/README.md#how-the-grid-was-made) list our changes. If you publish an adapted coastline database, keep the attribution and use the same licence.
 - **Basemaps.** The lookup page shows map tiles from OpenStreetMap and Esri World Imagery under their own terms. The basemaps in the figures use [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) data, which are in the public domain.
 - **Software.** Hazardlib is part of the [OpenQuake Engine](https://github.com/gem/oq-engine), under the [GNU Affero General Public License](https://github.com/gem/oq-engine/blob/master/LICENSE). You install it separately. The lookup page includes [Leaflet](https://leafletjs.com) 1.9.4 under the [BSD 2-Clause licence](ec_psha_2011/web/lib/LICENSE.txt). Other dependencies keep their own licences.
